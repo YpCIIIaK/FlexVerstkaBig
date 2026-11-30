@@ -101,3 +101,17 @@
 
   .error-page__actions .button { width: 100%; }
 }
+
+@media (min-width: 768px) {
+  .error-page {
+    --wm: min(calc(100vw / 1440), calc((100svh - var(--header-h, 80px)) / 800));
+    justify-content: center;
+    min-height: calc(100svh - var(--header-h, 80px));
+    padding: calc(40 * var(--wm)) calc(40 * var(--wm));
+    gap: calc(56 * var(--wm));
+  }
+}
+
+@media (min-width: 768px) {
+  .error-page__text { max-width: calc(640 * var(--wm)); }
+}

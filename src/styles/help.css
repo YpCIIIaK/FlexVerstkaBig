@@ -789,3 +789,5 @@
     height: auto;
   }
 }
+
+.m-contacts[hidden] { display: none !important; }

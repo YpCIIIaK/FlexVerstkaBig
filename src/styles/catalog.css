@@ -688,3 +688,19 @@
 
   .promo__dots > * { pointer-events: auto; }
 }
+
+.catalog-control__badge {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: calc(22 * var(--wm));
+  height: calc(22 * var(--wm));
+  padding: 0 calc(6 * var(--wm));
+  border-radius: calc(11 * var(--wm));
+  font-size: calc(12 * var(--wm));
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.catalog-control__badge[hidden] { display: none; }

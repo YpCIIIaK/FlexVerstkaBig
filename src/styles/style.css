@@ -555,3 +555,5 @@
 
   .code { gap: 0; }
 }
+
+.auth__complete .auth__title { white-space: normal; }

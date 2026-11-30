@@ -557,3 +557,10 @@
 }
 
 .auth__complete .auth__title { white-space: normal; }
+
+@media (max-width: 767px) {
+  .auth__panel { min-height: calc(100svh - 64 * var(--wm)); }
+
+  .auth__panel > .auth__form:not([hidden]),
+  .auth__panel > .auth__progress:not([hidden]) { margin-block: auto; }
+}

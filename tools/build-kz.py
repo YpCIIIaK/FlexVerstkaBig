@@ -575,8 +575,8 @@ def process(name, out_name=None, article=None):
     if name == "catalog.html":
         src = src.replace('href="starter-kit">Узнать больше</a>', 'href="starter-kit">Толығырақ</a>').replace('href="/starter-kit">Узнать больше</a>', 'href="/starter-kit">Толығырақ</a>')
     src = re.sub(r'assets/video/details-(pause|display|modes|charge-wide|charge)(\.mp4|-poster\.webp)', r'assets/video/details-kz-\1\2', src)
-    src = src.replace('assets/video/main-hero-ru-mobile.mp4', 'assets/video/main-hero-kz-mobile.mp4').replace('assets/video/main-hero-ru-mobile.jpg', 'assets/video/main-hero-kz-mobile.jpg')
-    src = src.replace('assets/video/main-hero-ru.mp4', 'assets/video/main-hero-kz2.mp4').replace('assets/video/main-hero-ru.jpg', 'assets/video/main-hero-kz2.jpg')
+    src = src.replace('assets/video/main-hero-ru-mobile.mp4', 'assets/video/main-hero-kz-mobile.mp4').replace('assets/video/main-hero-ru-mobile.webp', 'assets/video/main-hero-kz-mobile.webp')
+    src = src.replace('assets/video/main-hero-ru.mp4', 'assets/video/main-hero-kz2.mp4').replace('assets/video/main-hero-ru.webp', 'assets/video/main-hero-kz2.webp')
     src = src.replace('Оттенки устройств<br />FLEX', 'FLEX құрылғыларының<br />реңктері')
     src = src.replace('© 2026 ТОО «KT&amp;G Global Kazakhstan (Кей-Ти-Энд-Джи Глобал Казахстан)»<br />(БИН 230140014703). Все права защищены.', '© 2026 «KT&amp;G Global Kazakhstan (Кей-Ти-Энд-Джи Глобал Қазақстан)» ЖШС<br />БСН 230140014703. Барлық құқықтар қорғалған.')
     src = src.replace('© 2026 ТОО «KT&amp;G Global Kazakhstan (Кей-Ти-Энд-Джи Глобал Казахстан)» (БИН 230140014703). Все права защищены.', '© 2026 «KT&amp;G Global Kazakhstan (Кей-Ти-Энд-Джи Глобал Қазақстан)» ЖШС БСН 230140014703. Барлық құқықтар қорғалған.')

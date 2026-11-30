@@ -893,3 +893,5 @@
 @media (min-width: 768px) {
   .stick-benefits--faiim .benefit__title { margin-top: auto; }
 }
+
+.stick-benefits--faiim .benefit:first-child .benefit__img { translate: -10% 0; }

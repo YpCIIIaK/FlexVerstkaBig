@@ -854,3 +854,11 @@
 .thanks .cart-layout { padding-top: calc(40 * var(--wm)); }
 
 .thanks .thanks__head { padding-top: 0; }
+
+.checkbox__link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.checkbox__link:hover { opacity: 0.8; }

@@ -75,6 +75,7 @@
     const key = activeSwatch() || param(isDevice ? "color" : "flavour") || (isDevice ? "violet" : "sunshine");
     add({ kind: isDevice ? "device" : "stick", key });
     flash(btn);
+    if (window.flexMiniCart && window.matchMedia("(min-width: 768px)").matches) setTimeout(window.flexMiniCart, 300);
   }));
 
   document.querySelectorAll(".set-cta__cart, .set-cta__buy").forEach((btn) => btn.addEventListener("click", () => {
@@ -106,6 +107,80 @@
     return { lines: ls, qty: count(cart), goods, delivery, tier, hasSet, total: goods + delivery };
   };
   window.flexCart = { read, write, totals, DEVICES, STICKS, T };
+
+  const M = KZ ? {
+    title: "Себет", empty: "Себет әзірге бос", emptyText: "Каталогтан құрылғы немесе стиктер қосыңыз", toCatalog: "Каталогқа",
+    total: "Барлығы:", hint: "Жеткізу рәсімдеу кезінде есептеледі", checkout: "Тапсырысты рәсімдеу", toCart: "Себетке өту",
+  } : {
+    title: "Корзина", empty: "В корзине пока пусто", emptyText: "Добавьте устройство или стики из каталога", toCatalog: "В каталог",
+    total: "Итого:", hint: "Доставка рассчитывается при оформлении", checkout: "Оформить заказ", toCart: "Перейти в корзину",
+  };
+  const fmt = (n) => n.toLocaleString("ru-RU").replace(/ /g, " ") + " ₸";
+  const mini = document.createElement("div");
+  mini.className = "mini-cart";
+  mini.hidden = true;
+  mini.setAttribute("role", "dialog");
+  mini.setAttribute("aria-label", M.title);
+  document.body.append(mini);
+  const miniBack = document.createElement("div");
+  miniBack.className = "mini-cart__backdrop";
+  miniBack.hidden = true;
+  document.body.append(miniBack);
+
+  const drawMini = () => {
+    const cart = read();
+    if (!cart.length) {
+      mini.innerHTML = `<h2 class="mini-cart__title">${M.title}</h2><p class="mini-cart__empty">${M.empty}</p><p class="mini-cart__hint">${M.emptyText}</p><a class="button button--ghost" href="${base}/catalog">${M.toCatalog}</a>`;
+      return;
+    }
+    const t = totals(cart);
+    const rows = t.lines.map((i) => {
+      const d = i.kind === "stick" ? STICKS[i.key] : DEVICES[i.key];
+      const img = i.kind === "set" ? "/assets/images/starter-set-hero.webp?v=2" : d.img;
+      const title = i.kind === "set" ? (KZ ? "Бастапқы жиынтық" : "Стартовый набор") : i.kind === "device" ? T.device : T.stick;
+      const sub = i.kind === "stick" ? `${T.taste} ${d.name}` : `${T.color} ${DEVICES[i.key].name}`;
+      return `<li class="mini-cart__item" data-id="${i.id}">
+        <span class="mini-cart__img"><img src="${img}" alt="" /></span>
+        <div class="mini-cart__info"><b>${title}</b><small>${sub}</small>
+          <div class="qty qty--sm"><button class="qty__btn" type="button" aria-label="−" data-dec><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" /></svg></button><span class="qty__value">${i.qty}</span><button class="qty__btn" type="button" aria-label="+" data-inc><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" /></svg></button></div>
+        </div>
+        <div class="mini-cart__side"><span>${fmt(i.total)}</span><button class="cart-item__remove" type="button" data-remove>${T.remove}</button></div>
+      </li>`;
+    }).join("");
+    mini.innerHTML = `<h2 class="mini-cart__title">${M.title} <small>${T.items(t.qty)}</small></h2>
+      <ul class="mini-cart__list">${rows}</ul>
+      <p class="mini-cart__total">${M.total} <b>${fmt(t.goods)}</b></p>
+      <p class="mini-cart__hint">${M.hint}</p>
+      <a class="button" href="${base}/checkout">${M.checkout}</a>
+      <a class="button button--ghost" href="${base}/cart">${M.toCart}</a>`;
+  };
+
+  mini.addEventListener("click", (e) => {
+    const row = e.target.closest("[data-id]");
+    if (!row) return;
+    const cart = read();
+    const i = cart.find((x) => x.id === row.dataset.id);
+    if (!i) return;
+    if (e.target.closest("[data-inc]")) i.qty += 1;
+    else if (e.target.closest("[data-dec]")) i.qty = Math.max(1, i.qty - 1);
+    else if (e.target.closest("[data-remove]")) cart.splice(cart.indexOf(i), 1);
+    else return;
+    write(cart);
+    drawMini();
+  });
+
+  const openMini = () => { drawMini(); mini.hidden = false; miniBack.hidden = false; };
+  window.flexMiniCart = openMini;
+  const closeMini = () => { mini.hidden = true; miniBack.hidden = true; };
+  miniBack.addEventListener("click", closeMini);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMini(); });
+  const onCartPage = /\/(cart|checkout|thanks)$/.test(location.pathname.replace(/\/$/, ""));
+  if (!onCartPage && window.matchMedia("(min-width: 768px)").matches) {
+    document.querySelectorAll(".header__cart").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (mini.hidden) openMini(); else closeMini();
+    }));
+  }
 
   const page = document.querySelector("[data-cart-page]");
   if (!page) return;

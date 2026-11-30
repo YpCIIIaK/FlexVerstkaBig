@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = [
     "index.html", "about.html", "catalog.html", "stick.html", "device.html", "faiim.html",
     "starter-kit.html", "referral.html", "404.html", "account.html", "favorites.html",
-    "settings.html", "devices.html", "purchases.html", "order.html", "notifications.html", "cabinet-referral.html", "search.html", "cart.html", "checkout.html", "login.html", "news.html", "news/flagship-almaty.html", "news/flex-spekto.html", "starter-set.html",
+    "settings.html", "devices.html", "purchases.html", "order.html", "notifications.html", "cabinet-referral.html", "search.html", "cart.html", "checkout.html", "thanks.html", "login.html", "news.html", "news/flagship-almaty.html", "news/flex-spekto.html", "starter-set.html",
 ]
 DOC_DIRS = ("terms/", "privacy/", "cookie/", "consent/", "referral-rules/", "starter-kit-rules/")
 
@@ -243,6 +243,21 @@ T = {
     'Авторизация/Регистрация': 'Кіру/Тіркелу',
     'Вход/Регистрация': 'Кіру/Тіркелу',
     'Новости FLEX': 'FLEX жаңалықтары',
+    'Доступность товаров изменилась': 'Тауарлардың қолжетімділігі өзгерді',
+    'Некоторые товары из вашего заказа недоступны по новому адресу. Проверьте состав корзины перед продолжением.': 'Тапсырысыңыздағы кейбір тауарлар жаңа мекенжай бойынша қолжетімсіз. Жалғастырмас бұрын себет құрамын тексеріңіз.',
+    'Перейти в корзину': 'Себетке өту',
+    'Спасибо за ваш заказ!': 'Тапсырысыңызға рақмет!',
+    'Спасибо за заказ — Flex': 'Тапсырысқа рақмет — Flex',
+    'Номер вашего заказа': 'Тапсырысыңыздың нөмірі',
+    'Мы отправили подтверждение и чек на ваш email.': 'Растау мен чекті email-ге жібердік.',
+    'Информация о получении': 'Алу туралы ақпарат',
+    'Дата и время': 'Күні мен уақыты',
+    'Вернуться в каталог': 'Каталогқа оралу',
+    'Отследить заказ': 'Тапсырысты бақылау',
+    'В каталог': 'Каталогқа',
+    'Добавьте устройство или стики из каталога': 'Каталогтан құрылғы немесе стиктер қосыңыз',
+    'Итого:': 'Барлығы:',
+    'Доставка рассчитывается при оформлении': 'Жеткізу рәсімдеу кезінде есептеледі',
     'Номер карты': 'Карта нөмірі',
     'Срок действия': 'Жарамдылық мерзімі',
     'Оформление заказа': 'Тапсырысты рәсімдеу',

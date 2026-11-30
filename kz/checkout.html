@@ -12,7 +12,7 @@
   <meta name="robots" content="noindex" />
 
   <style>html{visibility:hidden;animation:page-reveal 0s 3s forwards}@keyframes page-reveal{to{visibility:visible}}</style>
-  <link rel="stylesheet" href="/src/styles/main.css?v=336" />
+  <link rel="stylesheet" href="/src/styles/main.css?v=338" />
   <link rel="stylesheet" href="/assets/vendor/swiper/swiper-bundle.min.css" />
 </head>
 <body>
@@ -227,6 +227,17 @@
     </form>
   </main>
 
+  <dialog class="modal" aria-labelledby="na-title" data-na-modal>
+    <div class="modal__step">
+      <header class="modal__head">
+        <h2 class="modal__title" id="na-title">Тауарлардың қолжетімділігі өзгерді</h2>
+        <button class="modal__close" type="button" aria-label="Жабу" data-modal-close><img src="/assets/images/close.svg" alt="" width="24" height="24" /></button>
+      </header>
+      <p class="modal__lead">Тапсырысыңыздағы кейбір тауарлар жаңа мекенжай бойынша қолжетімсіз. Жалғастырмас бұрын себет құрамын тексеріңіз.</p>
+      <a class="button" href="/kz/cart">Себетке өту</a>
+    </div>
+  </dialog>
+
   <footer class="footer">
     <a class="footer__logo" href="/kz/" aria-label="FLEX — на главную">
       <img src="/assets/logo/logo.svg" alt="FLEX" width="265" height="60" loading="lazy" />
@@ -325,8 +336,8 @@
   <script src="/assets/vendor/swiper/swiper-bundle.min.js" defer></script>
   <script src="/src/lib/address.js?v=1" defer></script>
   <script src="/src/lib/search.js?v=3" defer></script>
-  <script src="/src/lib/cart.js?v=2" defer></script>
-  <script src="/src/lib/checkout.js?v=5" defer></script>
+  <script src="/src/lib/cart.js?v=3" defer></script>
+  <script src="/src/lib/checkout.js?v=6" defer></script>
   <script src="/src/lib/main.js?v=115" defer></script>
 </body>
 </html>

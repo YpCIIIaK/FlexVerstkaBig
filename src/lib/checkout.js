@@ -8,10 +8,10 @@
   const base = KZ ? "/kz" : "";
   const { read, write, totals, DEVICES, STICKS, T } = window.flexCart;
   const L = KZ ? {
-    num: "Карта нөмірі", exp: "Жарамдылық мерзімі", expPh: "АА/ЖЖ", save: "Картаны болашақ сатып алулар үшін сақтау керек пе?", main: "Негізгі", online: "Банк картасымен онлайн төлеу", other: "Басқа картамен төлеу", cash: "Алған кезде төлеу", pcs: "дана",
+    na: "Жаңа мекенжай бойынша қолжетімсіз", num: "Карта нөмірі", exp: "Жарамдылық мерзімі", expPh: "АА/ЖЖ", save: "Картаны болашақ сатып алулар үшін сақтау керек пе?", main: "Негізгі", online: "Банк картасымен онлайн төлеу", other: "Басқа картамен төлеу", cash: "Алған кезде төлеу", pcs: "дана",
     free: "Тегін", calc: "рәсімдеу кезінде есептеледі", set: "Бастапқы жиынтық",
   } : {
-    num: "Номер карты", exp: "Срок действия", expPh: "ММ/ГГ", save: "Сохранить карту для будущих покупок?", main: "Основной", online: "Онлайн-оплата банковской картой", other: "Оплатить другой картой", cash: "Оплата при получении", pcs: "шт.",
+    na: "Недоступен по новому адресу", num: "Номер карты", exp: "Срок действия", expPh: "ММ/ГГ", save: "Сохранить карту для будущих покупок?", main: "Основной", online: "Онлайн-оплата банковской картой", other: "Оплатить другой картой", cash: "Оплата при получении", pcs: "шт.",
     free: "Бесплатно", calc: "рассчитывается при оформлении", set: "Стартовый набор",
   };
 
@@ -140,12 +140,13 @@
   syncOther();
 
   const t = totals(read());
-  $("[data-co-items]").innerHTML = t.lines.map((i) => {
+  const unavailable = new URLSearchParams(location.search).get("checkout") === "unavailable";
+  $("[data-co-items]").innerHTML = t.lines.map((i, n) => {
     const d = i.kind === "stick" ? STICKS[i.key] : DEVICES[i.key];
     const img = i.kind === "set" ? "/assets/images/starter-set-hero.webp?v=2" : d.img;
     const title = i.kind === "set" ? L.set : i.kind === "device" ? T.device : T.stick;
     const sub = i.kind === "stick" ? `${T.taste} ${d.name}` : `${T.color} ${DEVICES[i.key].name}`;
-    return `<li class="co-item"><span class="co-item__img"><img src="${img}" alt="" /></span><span class="co-item__info"><b>${title}</b><small>${sub}</small><small>${i.qty} ${L.pcs}</small></span></li>`;
+    return `<li class="co-item"><span class="co-item__img"><img src="${img}" alt="" /></span><span class="co-item__info"><b>${title}</b><small>${sub}</small><small>${unavailable && n === t.lines.length - 1 ? `<span class="co-na">${L.na}</span>` : `${i.qty} ${L.pcs}`}</small></span></li>`;
   }).join("");
   $("[data-sum-qty]").textContent = t.qty;
   $("[data-sum-goods]").textContent = money(t.goods);
@@ -165,6 +166,25 @@
       need[0].focus();
       return;
     }
-    document.dispatchEvent(new CustomEvent("flex:checkout", { detail: Object.fromEntries(new FormData(form)) }));
+    const data = Object.fromEntries(new FormData(form));
+    document.dispatchEvent(new CustomEvent("flex:checkout", { detail: data }));
+    if (window.flexCheckoutApi) return;
+    try {
+      sessionStorage.setItem("flex_last_order", JSON.stringify({ id: "FLEX-" + String(Date.now()).slice(-5), data, cart: read() }));
+    } catch (e) {}
+    location.href = `${base}/thanks`;
   });
+
+  const na = document.querySelector("[data-na-modal]");
+  if (na) {
+    na.querySelectorAll("[data-modal-close]").forEach((b) => b.addEventListener("click", () => na.close()));
+    if (unavailable) {
+      submit.disabled = true;
+      root.classList.add("is-blocked");
+      na.showModal();
+    }
+    $("[data-co-addresses]").addEventListener("change", (e) => {
+      if (e.target.value && /^new/.test(e.target.value)) na.showModal();
+    });
+  }
 })();

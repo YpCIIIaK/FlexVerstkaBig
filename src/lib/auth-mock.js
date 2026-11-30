@@ -2,7 +2,7 @@
   "use strict";
 
   const params = new URLSearchParams(location.search);
-  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const local = /^(localhost|127\.0\.0\.1)$|\.vercel\.app$/.test(location.hostname);
   if (params.has("live") || !(local || params.has("mock"))) return;
 
   const wait = () => new Promise((r) => setTimeout(r, 700));

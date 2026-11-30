@@ -198,7 +198,7 @@
     }
   };
 
-  const MOCK = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !new URLSearchParams(location.search).has("live");
+  const MOCK = /^(localhost|127\.0\.0\.1)$|\.vercel\.app$/.test(location.hostname) && !new URLSearchParams(location.search).has("live");
 
   const loggedIn = MOCK || Boolean(localStorage.getItem(KEY));
 

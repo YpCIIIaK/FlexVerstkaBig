@@ -43,7 +43,7 @@ def sync_search(base_dir):
     cards = re.findall(r' {8}<article class="product-card.*?</article>\n', cat, flags=re.S)
     cards = "".join(c.replace("<article ", "<article hidden ", 1) for c in cards)
     s = open(path, encoding="utf-8").read()
-    s = re.sub(r'(<div class="catalog-grid search-block__goods" data-search-grid>\n).*?( {6}</div>)', lambda m: m.group(1) + cards + m.group(2), s, count=1, flags=re.S)
+    s = re.sub(r'(<div class="catalog-grid search-block__goods" data-search-grid>\n).*?(\n {6}</div>\n {4}</section>)', lambda m: m.group(1) + cards.rstrip("\n") + m.group(2), s, count=1, flags=re.S)
     open(path, "w", encoding="utf-8").write(s)
 
 

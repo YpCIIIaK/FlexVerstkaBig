@@ -74,7 +74,16 @@ const serveFile = (req, res) => {
       res.writeHead(404, { "Content-Type": TYPES[".html"] });
       return fs.createReadStream(path.join(ROOT, "404.html")).pipe(res);
     }
-    res.writeHead(200, { "Content-Type": TYPES[path.extname(file).toLowerCase()] || "application/octet-stream" });
+    const type = TYPES[path.extname(file).toLowerCase()] || "application/octet-stream";
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+    if (range && !file.endsWith(".html")) {
+      const size = data.length;
+      const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+      const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+      res.writeHead(206, { "Content-Type": type, "Accept-Ranges": "bytes", "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": end - start + 1 });
+      return res.end(data.subarray(start, end + 1));
+    }
+    res.writeHead(200, { "Content-Type": type, "Accept-Ranges": "bytes" });
     res.end(file.endsWith(".html") ? data.toString().replaceAll("YANDEX_MAPS_KEY", MAPS_KEY) : data);
   });
 };

@@ -8,10 +8,10 @@
   const base = KZ ? "/kz" : "";
   const { read, write, totals, DEVICES, STICKS, T } = window.flexCart;
   const L = KZ ? {
-    main: "Негізгі", online: "Банк картасымен онлайн төлеу", other: "Басқа картамен төлеу", cash: "Алған кезде төлеу", pcs: "дана",
+    num: "Карта нөмірі", exp: "Жарамдылық мерзімі", expPh: "АА/ЖЖ", save: "Картаны болашақ сатып алулар үшін сақтау керек пе?", main: "Негізгі", online: "Банк картасымен онлайн төлеу", other: "Басқа картамен төлеу", cash: "Алған кезде төлеу", pcs: "дана",
     free: "Тегін", calc: "рәсімдеу кезінде есептеледі", set: "Бастапқы жиынтық",
   } : {
-    main: "Основной", online: "Онлайн-оплата банковской картой", other: "Оплатить другой картой", cash: "Оплата при получении", pcs: "шт.",
+    num: "Номер карты", exp: "Срок действия", expPh: "ММ/ГГ", save: "Сохранить карту для будущих покупок?", main: "Основной", online: "Онлайн-оплата банковской картой", other: "Оплатить другой картой", cash: "Оплата при получении", pcs: "шт.",
     free: "Бесплатно", calc: "рассчитывается при оформлении", set: "Стартовый набор",
   };
 
@@ -103,8 +103,41 @@
     `${logo(c.brand)}<span class="co-option__num">•••• ${esc(c.last4)}</span>${c.main ? `<span class="saved-item__badge">${L.main}</span>` : ""}`, "co-option--card")).join("");
   $("[data-co-pay]").innerHTML = (cards.length ? "" : radio("pay", "online", true, `<b>${L.online}</b>`))
     + cardRows
-    + `<label class="co-plain"><input class="co-option__input" type="radio" name="pay" value="other" /><span class="co-option__mark" aria-hidden="true"></span>${L.other}</label>`
+    + `<div class="co-other" data-co-other>
+        <label class="co-other__head"><input class="co-option__input" type="radio" name="pay" value="other" /><img src="/assets/images/card-outline.svg" alt="" width="24" height="24" />${L.other}</label>
+        <div class="co-other__fields">
+          <label class="field co-other__full"><span class="field__label">${L.num}</span><input class="field__input field__input--static field__input--editable" name="card_number" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="${L.num}" data-ph="0000 0000 0000 0000" /></label>
+          <label class="field"><span class="field__label">${L.exp}</span><input class="field__input field__input--static field__input--editable" name="card_exp" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="${L.exp}" data-ph="${L.expPh}" /></label>
+          <label class="field"><span class="field__label">CVV/CVC</span><input class="field__input field__input--static field__input--editable" name="card_cvc" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="CVV/CVC" data-ph="***" /></label>
+          <label class="co-plain co-other__full"><input class="co-option__input" type="checkbox" name="card_save" /><span class="co-option__mark" aria-hidden="true"></span>${L.save}</label>
+        </div>
+      </div>`
     + radio("pay", "cash", false, `<b>${L.cash}</b>`);
+
+  const other = $("[data-co-other]");
+  const syncOther = () => {
+    const on = other.querySelector('input[value="other"]').checked;
+    other.classList.toggle("is-active", on);
+    other.querySelectorAll("[data-ph]").forEach((i) => {
+      if (!i.dataset.base) i.dataset.base = i.placeholder;
+      i.placeholder = on ? i.dataset.ph : i.dataset.base;
+      i.required = on;
+    });
+  };
+  $("[data-co-pay]").addEventListener("change", syncOther);
+  other.addEventListener("focusin", () => {
+    const r = other.querySelector('input[value="other"]');
+    if (!r.checked) { r.checked = true; syncOther(); }
+  });
+  other.querySelector('[name="card_number"]').addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 16).replace(/(\d{4})(?=\d)/g, "$1 ");
+  });
+  other.querySelector('[name="card_exp"]').addEventListener("input", (e) => {
+    const d = e.target.value.replace(/\D/g, "").slice(0, 4);
+    e.target.value = d.length > 2 ? d.slice(0, 2) + "/" + d.slice(2) : d;
+  });
+  other.querySelector('[name="card_cvc"]').addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4); });
+  syncOther();
 
   const t = totals(read());
   $("[data-co-items]").innerHTML = t.lines.map((i) => {

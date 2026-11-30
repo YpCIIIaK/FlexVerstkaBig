@@ -431,3 +431,9 @@
     gap: calc(12 * var(--wm));
   }
 }
+
+@media (max-width: 767px) {
+  .header__icon { width: calc(28 * var(--wm)); }
+
+  .header__badge { left: calc(13 * var(--wm)); }
+}

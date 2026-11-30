@@ -1527,3 +1527,10 @@
 .order-page__head > div { min-width: 0; flex: 1 1 auto; }
 
 .order__head > div { min-width: 0; flex: 1 1 auto; }
+
+.op-step:not(:last-child)::before {
+  top: calc(24 * var(--wm));
+  bottom: 0;
+}
+
+.op-step__dot { position: relative; z-index: 1; }

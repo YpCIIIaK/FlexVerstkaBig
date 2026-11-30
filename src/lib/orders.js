@@ -60,7 +60,7 @@
       <header class="order__head">
         <div>
           <h3 class="order__title">${T.order}${o.id}</h3>
-          <p class="order__meta">${date(o.date)}<span class="order__channel">${o.channel === "online" ? T.online : T.store}</span></p>
+          <p class="order__meta"><span>${date(o.date)}</span><span class="order__channel">${o.channel === "online" ? T.online : T.store}</span></p>
         </div>
         <span class="order__status order__status--${o.status}">${T.status[o.status] || ""}</span>
       </header>

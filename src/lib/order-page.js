@@ -27,7 +27,7 @@
   const delivery = o.channel === "online" ? 980 : 0;
 
   $("[data-op-title]").textContent = T.order + o.id;
-  $("[data-op-meta]").innerHTML = `${date(o.date)}<span class="order__channel">${o.channel === "online" ? T.online : T.store}</span>`;
+  $("[data-op-meta]").innerHTML = `<span>${date(o.date)}</span><span class="order__channel">${o.channel === "online" ? T.online : T.store}</span>`;
   const st = $("[data-op-status]");
   st.textContent = T.status[o.status] || "";
   st.className = `order__status order__status--${o.status}`;

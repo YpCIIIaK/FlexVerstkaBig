@@ -1519,3 +1519,11 @@
 @media (max-width: 767px) {
   .orders-tabs__btn { flex: 1 1 auto; padding: calc(8 * var(--wm)) calc(12 * var(--wm)); }
 }
+
+.order__meta { flex-wrap: wrap; row-gap: calc(2 * var(--wm)); }
+
+.order__meta > span { white-space: nowrap; }
+
+.order-page__head > div { min-width: 0; flex: 1 1 auto; }
+
+.order__head > div { min-width: 0; flex: 1 1 auto; }

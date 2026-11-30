@@ -65,19 +65,37 @@
   const addrList = $("[data-co-addresses]");
   const addBtn = $("[data-co-addr-add]");
   const line = (a) => [a.city, a.street + (a.house ? ", " + a.house : ""), a.flat && (/^\d/.test(a.flat) ? "кв. " + a.flat : a.flat)].filter(Boolean).join(", ");
+  const saveRow = $("[data-co-addr-save-row]");
+  const renderAddr = (sel) => {
+    addrList.innerHTML = addresses.map((a) => radio("address", a.id, sel ? a.id === sel : a.main,
+      `<b>${esc(a.title)}${a.main ? ` · ${L.main}` : ""}</b><small>${esc(line(a))}</small>`)).join("");
+  };
+  const closeForm = () => { addrForm.hidden = true; addBtn.hidden = false; };
   if (addresses.length) {
     $("[data-co-addr-hint]").hidden = true;
-    addrForm.hidden = true;
-    addBtn.hidden = false;
-    addrList.innerHTML = addresses.map((a) => radio("address", a.id, a.main,
-      `<b>${esc(a.title)}${a.main ? ` · ${L.main}` : ""}</b><small>${esc(line(a))}</small>`)).join("");
+    closeForm();
+    saveRow.hidden = false;
+    renderAddr();
     addBtn.addEventListener("click", () => {
       addrForm.hidden = false;
       addBtn.hidden = true;
       addrList.querySelectorAll("input").forEach((i) => { i.checked = false; });
       form.elements.title.focus();
     });
-    addrList.addEventListener("change", () => { addrForm.hidden = true; addBtn.hidden = false; });
+    addrList.addEventListener("change", closeForm);
+    $("[data-co-addr-save]").addEventListener("click", () => {
+      const req = ["city", "street"].map((n) => form.elements[n]);
+      addrForm.querySelectorAll(".field.is-error").forEach((f) => f.classList.remove("is-error"));
+      const miss = req.filter((i) => !i.value.trim());
+      if (miss.length) { miss.forEach((i) => i.closest(".field").classList.add("is-error")); miss[0].focus(); return; }
+      const v = (n) => form.elements[n].value.trim();
+      const a = { id: "a" + Date.now().toString(36), title: v("title") || v("street"), city: v("city"), street: v("street"), house: "", flat: v("flat"), entrance: v("entrance"), floor: v("floor"), comment: v("comment"), main: false };
+      addresses.push(a);
+      if (param !== "filled") { try { localStorage.setItem("flex_addresses", JSON.stringify(addresses)); } catch (e) {} }
+      renderAddr(a.id);
+      ["title", "street", "flat", "entrance", "floor", "comment"].forEach((n) => { form.elements[n].value = ""; });
+      closeForm();
+    });
   }
 
   const logo = (b) => `<span class="co-card-logo"><img src="/assets/images/card-${b}.svg" alt="${b === "visa" ? "Visa" : "Mastercard"}" /></span>`;

@@ -596,3 +596,10 @@
   text-underline-offset: 6px;
   text-decoration-skip-ink: auto;
 }
+
+.co-save {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.co-save[hidden] { display: none; }

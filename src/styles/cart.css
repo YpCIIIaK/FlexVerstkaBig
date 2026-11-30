@@ -872,3 +872,5 @@
 @media (max-width: 767px) {
   .cart-summary .co-center { font-size: calc(10 * var(--wm)); }
 }
+
+.cart-summary .co-center { margin-top: calc(-16 * var(--wm)); }

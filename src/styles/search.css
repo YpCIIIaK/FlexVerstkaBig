@@ -370,3 +370,12 @@
 @keyframes mini-search-in {
   from { opacity: 0; }
 }
+
+@media (max-width: 767px) {
+  .mini-search {
+    top: calc(72 * var(--wm));
+    right: calc(12 * var(--wm));
+    left: calc(12 * var(--wm));
+    border-radius: calc(20 * var(--wm));
+  }
+}

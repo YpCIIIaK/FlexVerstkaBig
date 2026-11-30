@@ -862,3 +862,13 @@
 }
 
 .checkbox__link:hover { opacity: 0.8; }
+
+.cart-summary .co-center {
+  font-size: calc(11 * var(--wm));
+  line-height: calc(16 * var(--wm));
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .cart-summary .co-center { font-size: calc(10 * var(--wm)); }
+}

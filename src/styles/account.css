@@ -1507,3 +1507,15 @@
 
   .saved-card__input { width: 100%; }
 }
+
+@media (max-width: 767px) {
+  .orders-tabs { flex-wrap: nowrap; gap: calc(8 * var(--wm)); }
+
+  .orders-tabs__btn { flex: 1 1 0; padding: calc(8 * var(--wm)) calc(8 * var(--wm)); white-space: nowrap; }
+
+  .order__meta { flex-wrap: wrap; white-space: nowrap; column-gap: calc(12 * var(--wm)); }
+}
+
+@media (max-width: 767px) {
+  .orders-tabs__btn { flex: 1 1 auto; padding: calc(8 * var(--wm)) calc(12 * var(--wm)); }
+}

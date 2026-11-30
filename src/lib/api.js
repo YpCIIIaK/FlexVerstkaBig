@@ -131,7 +131,7 @@
         ui.showCode({ ...e.detail, purpose: "contact" });
       } catch (err) {
         ui.setLoading(false);
-        ui.setContactError(err.code === "CONTACT_TAKEN" ? "taken" : "send");
+        ui.setContactError("send");
       }
     });
 

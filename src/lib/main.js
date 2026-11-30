@@ -401,7 +401,6 @@
       showContact(channel);
       const f = contact.current();
       if (variant === "filled") f.fill(SAMPLE[channel].ok);
-      if (variant === "taken") { f.fill(SAMPLE[channel].bad); contact.setError("taken"); }
     }
     if (screen === "code") {
       showCode({ channel, value: SAMPLE[channel].ok, purpose: "login" });

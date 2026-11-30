@@ -10,7 +10,6 @@
 
   const isNew = (channel, value) => !(channel === "email" ? /^user/i.test(value) : /01$/.test(value));
   const sendFails = (channel, value) => (channel === "email" ? /^fail/i.test(value) : /99$/.test(value));
-  const taken = (channel, value) => (channel === "email" ? /^taken/i.test(value) : /11$/.test(value));
 
   window.flexAuthMock = {
     email: true,
@@ -18,7 +17,6 @@
     async sendCode({ channel, value, purpose }) {
       await wait();
       if (sendFails(channel, value)) fail(503, "SEND_FAILED");
-      if (purpose === "contact" && taken(channel, value)) fail(409, "CONTACT_TAKEN");
     },
 
     async verifyCode({ channel, value, code, purpose }) {

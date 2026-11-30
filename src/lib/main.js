@@ -1413,7 +1413,7 @@
     if (steps) {
       const items = [...steps.querySelectorAll("[data-msteps-item]")];
       const video = steps.querySelector("video");
-      const scrub = video && window.matchMedia("(max-width: 767px)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const scrub = video && steps.closest(".home") && window.matchMedia("(max-width: 767px)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (scrub) {
         video.removeAttribute("autoplay");
         video.autoplay = false;

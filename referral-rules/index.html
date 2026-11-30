@@ -11,7 +11,7 @@
   <meta name="description" content="Условия использования сайта FLEX." />
 
   <style>html{visibility:hidden;animation:page-reveal 0s 3s forwards}@keyframes page-reveal{to{visibility:visible}}</style>
-  <link rel="stylesheet" href="/src/styles/main.css?v=341" />
+  <link rel="stylesheet" href="/src/styles/main.css?v=342" />
   <link rel="stylesheet" href="/assets/vendor/swiper/swiper-bundle.min.css" />
 </head>
 <body>
@@ -138,6 +138,11 @@
       <li><a class="mobile-menu__link" href="/help">Помощь<svg class="mobile-menu__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12L10 8L6 4" /></svg></a></li>
       <li><a class="mobile-menu__link" href="/favorites">Избранное<svg class="mobile-menu__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12L10 8L6 4" /></svg></a></li>
       </ul>
+      <a class="mobile-menu__address" href="/catalog?address" data-address-pill hidden>
+        <svg class="mobile-menu__address-pin" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.2 6-10A6 6 0 0 0 4 8c0 4.8 6 10 6 10Z" /><circle cx="10" cy="8" r="2.25" /></svg>
+        <span class="mobile-menu__address-text"><small>Ваш адрес</small><span data-address-pill-text></span></span>
+        <svg class="mobile-menu__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12L10 8L6 4" /></svg>
+      </a>
 
       <div class="mobile-menu__lang">
         <p class="mobile-menu__caption">Язык</p>
@@ -344,7 +349,7 @@
 
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script src="/assets/vendor/swiper/swiper-bundle.min.js" defer></script>
-  <script src="/src/lib/address.js?v=1" defer></script>
+  <script src="/src/lib/address.js?v=2" defer></script>
   <script src="/src/lib/search.js?v=3" defer></script>
   <script src="/src/lib/cart.js?v=3" defer></script>
   <script src="/src/lib/main.js?v=116" defer></script>

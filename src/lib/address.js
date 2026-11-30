@@ -43,7 +43,7 @@
     const v = read();
     pills.forEach((p) => {
       p.hidden = !v;
-      if (v) p.querySelector("[data-address-pill-text]").textContent = short(v.address);
+      if (v) p.querySelector("[data-address-pill-text]").textContent = p.classList.contains("mobile-menu__address") ? v.address.replace(/проспект /, "пр. ") : short(v.address);
     });
   };
   renderPill();

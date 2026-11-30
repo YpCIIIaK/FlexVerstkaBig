@@ -75,7 +75,7 @@
     const key = activeSwatch() || param(isDevice ? "color" : "flavour") || (isDevice ? "violet" : "sunshine");
     add({ kind: isDevice ? "device" : "stick", key });
     flash(btn);
-    if (window.flexMiniCart && window.matchMedia("(min-width: 768px)").matches) setTimeout(window.flexMiniCart, 300);
+    if (window.flexMiniCart && window.matchMedia("(min-width: 1024px)").matches) setTimeout(window.flexMiniCart, 300);
   }));
 
   document.querySelectorAll(".set-cta__cart, .set-cta__buy").forEach((btn) => btn.addEventListener("click", () => {
@@ -170,13 +170,15 @@
   });
 
   const openMini = () => { drawMini(); mini.hidden = false; miniBack.hidden = false; };
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if (!e.matches) closeMini(); });
   window.flexMiniCart = openMini;
   const closeMini = () => { mini.hidden = true; miniBack.hidden = true; };
   miniBack.addEventListener("click", closeMini);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMini(); });
   const onCartPage = /\/(cart|checkout|thanks)$/.test(location.pathname.replace(/\/$/, ""));
-  if (!onCartPage && window.matchMedia("(min-width: 768px)").matches) {
+  if (!onCartPage) {
     document.querySelectorAll(".header__cart").forEach((a) => a.addEventListener("click", (e) => {
+      if (!window.matchMedia("(min-width: 1024px)").matches) return;
       e.preventDefault();
       if (mini.hidden) openMini(); else closeMini();
     }));

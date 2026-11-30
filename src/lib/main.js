@@ -1855,6 +1855,11 @@
     });
   };
 
+  document.querySelectorAll(".account-tabs").forEach((tabs) => {
+    const active = tabs.querySelector(".is-active");
+    if (active) tabs.scrollLeft = active.offsetLeft - tabs.offsetLeft - parseFloat(getComputedStyle(tabs).paddingLeft || 0);
+  });
+
   initAuth();
   initFaq();
   initProfile();

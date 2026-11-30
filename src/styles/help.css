@@ -383,6 +383,10 @@
 
 .store__hours { color: var(--w-50); }
 
+.store__meta:has(.store__distance) { align-self: stretch; }
+
+.store__distance { margin-left: auto; padding-left: calc(12 * var(--wm)); }
+
 .stores__empty {
   position: absolute;
   inset: 0;

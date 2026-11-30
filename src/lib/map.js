@@ -92,6 +92,37 @@
     if (map) map.update({ location: { center: CITIES[city], zoom: 12, duration: 400 } });
   }));
 
+  const distances = (c) => {
+    if (!c || !window.flexGeo) return;
+    cards.forEach((card) => {
+      const meta = card.querySelector(".store__meta");
+      let el = meta.querySelector(".store__distance");
+      if (!el) {
+        el = document.createElement("span");
+        el.className = "store__distance";
+        meta.append(el);
+      }
+      el.textContent = flexGeo.km(flexGeo.distance(c, lngLat(card)));
+    });
+    select(activeId);
+  };
+
+  if (window.flexGeo) {
+    distances(flexGeo.point());
+    document.addEventListener("flex:geo", (e) => distances(e.detail));
+    document.addEventListener("flex:address", (e) => distances(e.detail && e.detail.coords));
+    flexGeo.permitted().then((state) => {
+      if (state === "granted") return flexGeo.locate();
+      if (state === "denied" || flexGeo.point()) return;
+      const io = new IntersectionObserver((en) => {
+        if (!en[0].isIntersecting) return;
+        io.disconnect();
+        flexGeo.locate();
+      }, { threshold: 0.3 });
+      io.observe(root);
+    });
+  }
+
   select(activeId);
   filter();
 

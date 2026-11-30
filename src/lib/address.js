@@ -179,7 +179,7 @@
     submit.disabled = true;
     const store = await api.nearestStore(chosen).catch(() => null);
     if (!store) { setState("nostore"); return; }
-    save({ address: chosen, storeId: store.id, store: store.name });
+    save({ address: chosen, storeId: store.id, store: store.name, coords: store.coords || null });
     renderPill();
     close();
     document.dispatchEvent(new CustomEvent("flex:address", { detail: read() }));

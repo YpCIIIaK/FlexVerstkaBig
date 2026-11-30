@@ -15,7 +15,7 @@ try {
 const PORT = Number(env.PORT || 8080);
 const API_URL = (env.API_URL || "https://api.ktng.bybyte.dev/site").replace(/\/$/, "");
 const SITE_KEY = env.SITE_KEY || "";
-const MAPS_KEY = env.YANDEX_MAPS_KEY || "";
+const KEYS = ["YANDEX_MAPS_KEY", "YANDEX_GEOCODER_KEY", "YANDEX_SUGGEST_KEY"];
 
 if (!SITE_KEY) console.warn("SITE_KEY is empty: fill it in .env");
 
@@ -84,7 +84,7 @@ const serveFile = (req, res) => {
       return res.end(data.subarray(start, end + 1));
     }
     res.writeHead(200, { "Content-Type": type, "Accept-Ranges": "bytes" });
-    res.end(file.endsWith(".html") ? data.toString().replaceAll("YANDEX_MAPS_KEY", MAPS_KEY) : data);
+    res.end(/\.(html|js)$/.test(file) ? KEYS.reduce((t, k) => env[k] ? t.replaceAll(k, env[k]) : t, data.toString()) : data);
   });
 };
 

@@ -23,3 +23,14 @@
 @import url("address.css?v=3");
 @import url("search.css?v=4");
 @import url("cart.css?v=12");
+
+img:is(
+  [src*="/product-1.webp"],
+  [src*="/product-2.webp"],
+  [src*="/product-3.webp"],
+  [src*="/product-4.webp"],
+  [src*="-mix-1.webp"],
+  [src*="/skygreen-1.webp"]
+) {
+  clip-path: inset(0 16.6% 0 16.6%);
+}

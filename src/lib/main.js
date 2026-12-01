@@ -1595,6 +1595,7 @@
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", () => { fit(); update(); });
+    pin.addEventListener("transitionend", (e) => { if (e.target === pin && e.propertyName === "height") { fit(); update(); } });
     if (video) video.addEventListener("loadedmetadata", update);
   };
 

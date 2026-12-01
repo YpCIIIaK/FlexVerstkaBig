@@ -70,7 +70,14 @@
     try { return (await navigator.permissions.query({ name: "geolocation" })).state; } catch (e) { return "prompt"; }
   };
 
-  window.flexGeo = { STORES, distance, km, point, locate, permitted, nearest };
+  const watch = async () => {
+    try {
+      const st = await navigator.permissions.query({ name: "geolocation" });
+      st.addEventListener("change", () => { if (st.state === "granted") locate(); });
+    } catch (e) {}
+  };
+
+  window.flexGeo = { STORES, distance, km, point, locate, permitted, nearest, watch };
 
   if (has("geocoder")) {
     window.flexAddressApi = {

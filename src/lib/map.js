@@ -111,6 +111,7 @@
     distances(flexGeo.point());
     document.addEventListener("flex:geo", (e) => distances(e.detail));
     document.addEventListener("flex:address", (e) => distances(e.detail && e.detail.coords));
+    flexGeo.watch();
     flexGeo.permitted().then((state) => {
       if (state === "granted") return flexGeo.locate();
       if (state === "denied" || flexGeo.point()) return;

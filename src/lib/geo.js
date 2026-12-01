@@ -21,7 +21,7 @@
   const km = (d) => (d < 10 ? d.toFixed(1) : Math.round(d)) + " км";
 
   const geocode = async (text) => {
-    const u = `https://geocode-maps.yandex.ru/1.x/?apikey=${KEYS.geocoder}&format=json&results=1&lang=ru_RU&bbox=${KZ_BBOX}&rspn=1&geocode=${encodeURIComponent(text)}`;
+    const u = `https://geocode-maps.yandex.ru/v1/?apikey=${KEYS.geocoder}&format=json&results=1&lang=ru_RU&bbox=${KZ_BBOX}&rspn=1&geocode=${encodeURIComponent(text)}`;
     const j = await (await fetch(u)).json();
     const p = j.response.GeoObjectCollection.featureMember[0];
     return p ? p.GeoObject.Point.pos.split(" ").map(Number) : null;
@@ -35,7 +35,7 @@
       const j = await (await fetch(u)).json();
       return (j.results || []).map((r) => tidy(r.address?.formatted_address || r.title.text));
     }
-    const u = `https://geocode-maps.yandex.ru/1.x/?apikey=${KEYS.geocoder}&format=json&results=5&lang=ru_RU&bbox=${KZ_BBOX}&rspn=1&geocode=${encodeURIComponent(q)}`;
+    const u = `https://geocode-maps.yandex.ru/v1/?apikey=${KEYS.geocoder}&format=json&results=5&lang=ru_RU&bbox=${KZ_BBOX}&rspn=1&geocode=${encodeURIComponent(q)}`;
     const j = await (await fetch(u)).json();
     return j.response.GeoObjectCollection.featureMember
       .filter((m) => /house|street/.test(m.GeoObject.metaDataProperty.GeocoderMetaData.kind))

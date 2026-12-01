@@ -94,9 +94,11 @@
 
   const distances = (c) => {
     if (!c || !window.flexGeo) return;
+    const far = !flexGeo.nearest(c);
     cards.forEach((card) => {
       const meta = card.querySelector(".store__meta");
       let el = meta.querySelector(".store__distance");
+      if (far) { el?.remove(); return; }
       if (!el) {
         el = document.createElement("span");
         el.className = "store__distance";

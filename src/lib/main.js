@@ -1569,7 +1569,8 @@
 
     const fit = () => {
       const need = 664 * (window.innerWidth / 1440);
-      root.style.setProperty("--fit", String(Math.min(1, pin.clientHeight / need)));
+      const header = document.querySelector(".header");
+      root.style.setProperty("--fit", String(Math.min(1, (window.innerHeight - (header ? header.offsetHeight : 0)) / need)));
     };
 
     let ticking = false;
@@ -1595,7 +1596,6 @@
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", () => { fit(); update(); });
-    pin.addEventListener("transitionend", (e) => { if (e.target === pin && e.propertyName === "height") { fit(); update(); } });
     if (video) video.addEventListener("loadedmetadata", update);
   };
 

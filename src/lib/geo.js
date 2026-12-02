@@ -10,6 +10,8 @@
     { id: "0", name: "Магазин FLEX, ТРЦ Forum", city: "Алматы", coords: [76.9353, 43.2337] },
     { id: "1", name: "Точка продажи, БЦ TRIUMPH", city: "Алматы", coords: [76.9601, 43.23162] },
     { id: "2", name: "Магазин FLEX, ТРЦ Atakent mall", city: "Алматы", coords: [76.90918, 43.22533] },
+    { id: "3", name: "Магазин FLEX, ТРЦ MEGA Alma-Ata", city: "Алматы", coords: [76.89197, 43.20245] },
+    { id: "4", name: "Точка продажи, БЦ Глобус", city: "Алматы", coords: [76.90573, 43.24038] },
   ];
 
   const distance = ([lon1, lat1], [lon2, lat2]) => {

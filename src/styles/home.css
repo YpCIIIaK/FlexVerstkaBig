@@ -981,6 +981,8 @@
 
 @media (min-width: 768px) {
   .home .store,
+  .home .store__2gis,
+  .help .store__2gis,
   .help .store,
   .home .stores__controls,
   .help .stores__controls,

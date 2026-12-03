@@ -1009,22 +1009,49 @@
       Fancybox.show(imgs.map((img) => ({ src: img.currentSrc || img.src, type: "image", caption: img.alt })), { startIndex: gallery.activeIndex });
     });
 
+    const loaded = {};
+    const preload = (key) => {
+      const f = flavours[key];
+      if (!f || !Array.isArray(f.images)) return Promise.resolve();
+      if (!loaded[key]) {
+        loaded[key] = Promise.all(f.images.map((src) => {
+          const im = new Image();
+          im.src = src;
+          return im.decode().catch(() => {});
+        }));
+      }
+      return loaded[key];
+    };
+
+    let renderId = 0;
     const renderGallery = (key) => {
-      const slides = makeSlides(key);
-      if (!slides.length) return;
-      gallery.removeAllSlides();
-      gallery.appendSlide(slides);
-      gallery.update();
-      gallery.slideTo(0, 0);
+      const id = ++renderId;
+      return preload(key).then(() => {
+        if (id !== renderId) return;
+        const slides = makeSlides(key);
+        if (!slides.length) return;
+        slides.forEach((sl) => sl.querySelector("img")?.removeAttribute("loading"));
+        gallery.removeAllSlides();
+        gallery.appendSlide(slides);
+        gallery.update();
+        gallery.slideTo(0, 0);
+      });
     };
 
     if (initialKey) renderGallery(initialKey);
 
-    swatches.forEach((s) => s.addEventListener("click", () => {
-      const key = s.dataset.flavour;
-      apply(key, true);
-      renderGallery(key);
-    }));
+    swatches.forEach((s) => {
+      s.addEventListener("click", () => {
+        const key = s.dataset.flavour;
+        apply(key, true);
+        renderGallery(key);
+      });
+      s.addEventListener("pointerenter", () => preload(s.dataset.flavour), { passive: true });
+    });
+
+    const warm = () => Object.keys(flavours).reduce((p, k) => p.then(() => preload(k)), Promise.resolve());
+    if (document.readyState === "complete") setTimeout(warm, 800);
+    else window.addEventListener("load", () => setTimeout(warm, 800), { once: true });
   };
 
   const initNews = () => {

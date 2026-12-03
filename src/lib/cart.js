@@ -35,6 +35,12 @@
     purple: { name: "Purple Mix", img: "/assets/images/purple-mix-1.webp" },
     yellow: { name: "Yellow Mix", img: "/assets/images/yellow-mix-1.webp" },
     skygreen: { name: "Skygreen", img: "/assets/images/skygreen-1.webp" },
+    velvet: { name: "Velvet Mix", img: "/assets/images/velvet-mix-1.webp" },
+    violet: { name: "Violet Mix", img: "/assets/images/violet-mix-1.webp" },
+    brown: { name: "Brown Mix", img: "/assets/images/brown-mix-1.webp" },
+    red: { name: "Red Mix", img: "/assets/images/red-mix-1.webp" },
+    green: { name: "Green", img: "/assets/images/green-1.webp" },
+    bronze: { name: "Bronze Label", img: "/assets/images/bronze-label-1.webp" },
   };
   const PRICE = { device: 21990, deviceSecond: 11900, stick: 1290, set: 6900 };
   const DELIVERY = { high: 2000, std: 1080 };

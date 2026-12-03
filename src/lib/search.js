@@ -23,6 +23,12 @@
     { kind: "stick", name: "Purple Mix", key: "purple", img: "/assets/images/purple-mix-1.webp", price: 1290, href: "/stick?flavour=purple", text: "Табачный бленд с ягодными нотами и капсулой с ментолом" },
     { kind: "stick", name: "Yellow Mix", key: "yellow", img: "/assets/images/yellow-mix-1.webp", price: 1290, href: "/stick?flavour=yellow", text: "Табачный бленд с фруктовыми нотами и цитрусовой капсулой" },
     { kind: "stick", name: "Skygreen", key: "skygreen", img: "/assets/images/skygreen-1.webp", price: 1290, href: "/stick?flavour=skygreen", text: "Классический табачный бленд с мятным акцентом" },
+    { kind: "stick", name: "Velvet Mix", key: "velvet", img: "/assets/images/velvet-mix-1.webp", price: 1290, href: "/stick?flavour=velvet", text: "Табачный бленд с капсулой" },
+    { kind: "stick", name: "Violet Mix", key: "violet", img: "/assets/images/violet-mix-1.webp", price: 1290, href: "/stick?flavour=violet", text: "Табачный бленд с капсулой" },
+    { kind: "stick", name: "Brown Mix", key: "brown", img: "/assets/images/brown-mix-1.webp", price: 1290, href: "/stick?flavour=brown", text: "Табачный бленд с капсулой" },
+    { kind: "stick", name: "Red Mix", key: "red", img: "/assets/images/red-mix-1.webp", price: 1290, href: "/stick?flavour=red", text: "Табачный бленд с капсулой" },
+    { kind: "stick", name: "Green", key: "green", img: "/assets/images/green-1.webp", price: 1290, href: "/stick?flavour=green", text: "Классический табачный бленд" },
+    { kind: "stick", name: "Bronze Label", key: "bronze", img: "/assets/images/bronze-label-1.webp", price: 1290, href: "/stick?flavour=bronze", text: "Классический табачный бленд" },
   ];
 
   const NEWS = [

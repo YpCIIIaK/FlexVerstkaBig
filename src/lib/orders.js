@@ -19,6 +19,12 @@
     purple: { name: "Purple Mix", img: "/assets/images/purple-mix-1.webp", price: 1290, kind: "stick" },
     yellow: { name: "Yellow Mix", img: "/assets/images/yellow-mix-1.webp", price: 1290, kind: "stick" },
     skygreen: { name: "Skygreen", img: "/assets/images/skygreen-1.webp", price: 1290, kind: "stick" },
+    velvet: { name: "Velvet Mix", img: "/assets/images/velvet-mix-1.webp", price: 1290, kind: "stick" },
+    violet: { name: "Violet Mix", img: "/assets/images/violet-mix-1.webp", price: 1290, kind: "stick" },
+    brown: { name: "Brown Mix", img: "/assets/images/brown-mix-1.webp", price: 1290, kind: "stick" },
+    red: { name: "Red Mix", img: "/assets/images/red-mix-1.webp", price: 1290, kind: "stick" },
+    green: { name: "Green", img: "/assets/images/green-1.webp", price: 1290, kind: "stick" },
+    bronze: { name: "Bronze Label", img: "/assets/images/bronze-label-1.webp", price: 1290, kind: "stick" },
   };
 
   const KEY = "flex_orders";

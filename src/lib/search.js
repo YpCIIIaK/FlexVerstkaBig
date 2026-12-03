@@ -28,7 +28,7 @@
     { kind: "stick", name: "Brown Mix", key: "brown", img: "/assets/images/brown-mix-1.webp", price: 1290, href: "/stick?flavour=brown", text: "Классический табачный бленд с персиковым акцентом в капсуле" },
     { kind: "stick", name: "Red Mix", key: "red", img: "/assets/images/red-mix-1.webp", price: 1290, href: "/stick?flavour=red", text: "Классический табачный бленд с грейпфрутовым акцентом в капсуле" },
     { kind: "stick", name: "Green", key: "green", img: "/assets/images/green-1.webp", price: 1290, href: "/stick?flavour=green", text: "Классический табачный бленд с нотами ментола" },
-    { kind: "stick", name: "Bronze Label", key: "bronze", img: "/assets/images/bronze-label-1.webp", price: 1290, href: "/stick?flavour=bronze", text: "Табачный бленд с древесно-ореховыми нотами" },
+    { kind: "stick", name: "Bronze Label", key: "bronze", img: "/assets/images/bronze-label-1.webp?v=12", price: 1290, href: "/stick?flavour=bronze", text: "Табачный бленд с древесно-ореховыми нотами" },
   ];
 
   const NEWS = [

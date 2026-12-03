@@ -24,7 +24,7 @@
     brown: { name: "Brown Mix", img: "/assets/images/brown-mix-1.webp", price: 1290, kind: "stick" },
     red: { name: "Red Mix", img: "/assets/images/red-mix-1.webp", price: 1290, kind: "stick" },
     green: { name: "Green", img: "/assets/images/green-1.webp", price: 1290, kind: "stick" },
-    bronze: { name: "Bronze Label", img: "/assets/images/bronze-label-1.webp", price: 1290, kind: "stick" },
+    bronze: { name: "Bronze Label", img: "/assets/images/bronze-label-1.webp?v=12", price: 1290, kind: "stick" },
   };
 
   const KEY = "flex_orders";

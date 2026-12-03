@@ -209,6 +209,7 @@
 
 .swatches {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: calc(16 * var(--wm));
 }
@@ -218,6 +219,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  flex: none;
   width: calc(40 * var(--wm));
   height: calc(40 * var(--wm));
   border-radius: 50%;
@@ -238,6 +240,7 @@
 }
 
 .swatch span {
+  flex: none;
   width: calc(30 * var(--wm));
   height: calc(30 * var(--wm));
   border-radius: 50%;

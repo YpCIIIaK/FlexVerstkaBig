@@ -1082,6 +1082,21 @@
     });
   };
 
+  const initMoreList = () => {
+    document.querySelectorAll("[data-more-list]").forEach((list) => {
+      const btn = list.parentElement.querySelector("[data-more-btn]");
+      const items = [...list.children];
+      const step = Number(list.dataset.moreStep) || 4;
+      let limit = step;
+      const render = () => {
+        items.forEach((el, i) => { el.hidden = i >= limit; });
+        if (btn) btn.parentElement.hidden = items.length <= limit;
+      };
+      if (btn) btn.addEventListener("click", () => { limit += step; render(); });
+      render();
+    });
+  };
+
   const initCatalog = () => {
     const root = document.querySelector("[data-catalog]");
     if (!root) return;
@@ -1871,6 +1886,7 @@
   initShades();
   initHeaderMenus();
   initStick();
+  initMoreList();
   initCatalog();
   initNews();
   initNewsGallery();

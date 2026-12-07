@@ -1214,8 +1214,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  width: calc(44 * var(--wm));
-  height: calc(44 * var(--wm));
+  width: calc(66 * var(--wm));
+  height: calc(66 * var(--wm));
   border-radius: 50%;
   outline: 1px solid var(--w-20);
   outline-offset: -1px;
@@ -1229,13 +1229,13 @@
 
 .flavours__arrow:hover { background-color: var(--w-20); }
 
-.flavours__arrow--prev { left: calc(18 * var(--wm)); }
+.flavours__arrow--prev { left: calc(56 * var(--wm)); }
 
-.flavours__arrow--next { right: calc(18 * var(--wm)); }
+.flavours__arrow--next { right: calc(56 * var(--wm)); }
 
 .flavours__arrow svg {
-  width: calc(20 * var(--wm));
-  height: calc(20 * var(--wm));
+  width: calc(30 * var(--wm));
+  height: calc(30 * var(--wm));
   fill: none;
   stroke: var(--white);
   stroke-width: 2;

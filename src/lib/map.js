@@ -129,9 +129,19 @@
   select(activeId);
   filter();
 
-  if (!window.ymaps3) return;
+  const api = mapEl && mapEl.dataset.mapApi;
+  if (!api || /apikey=YANDEX_/.test(api)) return;
 
-  ymaps3.ready.then(() => {
+  const loadApi = () => new Promise((res, rej) => {
+    if (window.ymaps3) return res();
+    const s = document.createElement("script");
+    s.src = api;
+    s.onload = res;
+    s.onerror = rej;
+    document.head.append(s);
+  });
+
+  const start = () => loadApi().then(() => ymaps3.ready).then(() => {
     const { YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapMarker } = ymaps3;
     tooltip.remove();
     mapEl.querySelector(".map__image")?.remove();
@@ -156,4 +166,11 @@
     render();
     select(activeId);
   }).catch((e) => console.error("map", e));
+
+  const lazy = new IntersectionObserver((en) => {
+    if (!en.some((e) => e.isIntersecting)) return;
+    lazy.disconnect();
+    start();
+  }, { rootMargin: "600px 0px" });
+  lazy.observe(mapEl);
 })();

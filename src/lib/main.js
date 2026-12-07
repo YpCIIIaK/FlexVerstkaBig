@@ -1125,6 +1125,7 @@
         loop: true, speed: 500, grabCursor: true, slidesPerView: per(), spaceBetween: gap(),
         navigation: { prevEl: box.querySelector("[data-loop-prev]"), nextEl: box.querySelector("[data-loop-next]") },
       });
+      window.dispatchEvent(new Event("resize"));
       window.addEventListener("resize", () => {
         sw.params.slidesPerView = per();
         sw.params.spaceBetween = gap();
@@ -1690,9 +1691,17 @@
       if (!window.matchMedia("(min-width: 768px)").matches) return;
       const header = document.querySelector(".header");
       const avail = window.innerHeight - (header ? header.offsetHeight : 0);
-      const style = getComputedStyle(el);
-      const content = [...el.children].reduce((h, c) => h + c.offsetHeight, 0) + parseFloat(style.rowGap || 0) * (el.children.length - 1) + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
-      el.style.setProperty("--ff", String(Math.min(1, avail / content)));
+      const measure = () => {
+        const style = getComputedStyle(el);
+        return [...el.children].reduce((h, c) => h + c.offsetHeight, 0) + parseFloat(style.rowGap || 0) * (el.children.length - 1) + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      };
+      let ff = 1;
+      for (let i = 0; i < 6; i++) {
+        const content = measure();
+        if (content <= avail + 1) break;
+        ff = ff * Math.max(0.5, avail / content) * (i ? 0.98 : 1);
+        el.style.setProperty("--ff", String(ff));
+      }
     };
     fit();
     window.addEventListener("resize", fit);

@@ -1558,3 +1558,24 @@
 
   .account__main { grid-column: 2; grid-row: 2 / 4; }
 }
+
+html:has(.account) { scrollbar-gutter: stable; }
+
+.header { view-transition-name: site-header; }
+
+.account__head { view-transition-name: account-head; }
+
+.account__aside { view-transition-name: account-aside; }
+
+.account__main { view-transition-name: account-main; }
+
+::view-transition-group(site-header),
+::view-transition-group(account-head),
+::view-transition-group(account-aside) { animation-duration: 0s; }
+
+::view-transition-old(account-main),
+::view-transition-new(account-main) { animation-duration: 0.2s; }
+
+@media (max-width: 767px) {
+  .account__aside { view-transition-name: none; }
+}

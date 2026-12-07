@@ -1558,7 +1558,13 @@
 
   .account__aside { grid-column: 1; grid-row: 3; }
 
-  .account__main { grid-column: 2; grid-row: 2 / 4; }
+  .account__main {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h, 80px) + 24 * var(--wm));
+  }
 }
 
 html:has(.account) { scrollbar-gutter: stable; }

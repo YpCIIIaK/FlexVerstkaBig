@@ -6,9 +6,9 @@
 
   const KZ = /^\/kz(\/|$)/.test(location.pathname);
   const T = KZ ? {
-    title: "FLEX құрылғысы", color: "Түсі:", serial: "Сериялық нөмір:", warranty: "Кепілдік мерзімі:", until: "дейін", diag: "Диагностика", del: "Жою",
+    title: "FLEX құрылғысы", color: "Түсі:", serial: "Сериялық нөмір:", warranty: "Кепілдік мерзімі:", until: "дейін", del: "Жою",
   } : {
-    title: "Устройство FLEX", color: "Цвет:", serial: "Серийный номер:", warranty: "Гарантийный срок:", until: "до", diag: "Диагностика", del: "Удалить",
+    title: "Устройство FLEX", color: "Цвет:", serial: "Серийный номер:", warranty: "Гарантийный срок:", until: "до", del: "Удалить",
   };
 
   const COLORS = {
@@ -67,7 +67,6 @@
           </dl>
         </div>
         <div class="device-item__actions">
-          <a class="saved-item__link" href="/help">${T.diag}</a>
           <button class="saved-item__link saved-item__link--danger" type="button">${T.del}</button>
         </div>`;
       item.querySelector("button").addEventListener("click", () => askRemove(d, c));

@@ -1536,3 +1536,25 @@
 }
 
 .op-step__dot { position: relative; z-index: 1; }
+
+@media (min-width: 768px) {
+  .account {
+    display: grid;
+    grid-template-columns: calc(322 * var(--wm)) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: calc(40 * var(--wm));
+    row-gap: calc(40 * var(--wm));
+  }
+
+  .account > .breadcrumbs { grid-column: 1 / -1; }
+
+  .account > .account__head { grid-column: 1; grid-row: 2; }
+
+  .account > .account-tabs { display: none; }
+
+  .account > .account__body { display: contents; }
+
+  .account__aside { grid-column: 1; grid-row: 3; }
+
+  .account__main { grid-column: 2; grid-row: 2 / 4; }
+}

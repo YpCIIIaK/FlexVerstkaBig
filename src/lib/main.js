@@ -1109,6 +1109,26 @@
     });
   };
 
+  const initLoopSliders = () => {
+    if (!window.Swiper) return;
+    document.querySelectorAll("[data-loop]").forEach((track) => {
+      const slides = [...track.children];
+      const wrap = document.createElement("div");
+      wrap.className = "swiper-wrapper";
+      slides.forEach((s) => { s.classList.add("swiper-slide"); wrap.append(s); });
+      track.append(wrap);
+      track.classList.add("swiper");
+      const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+      const per = () => (window.matchMedia("(max-width: 767px)").matches ? 2 : 4);
+      const sw = new Swiper(track, { loop: true, speed: 500, grabCursor: true, slidesPerView: per(), spaceBetween: gap() });
+      window.addEventListener("resize", () => {
+        sw.params.slidesPerView = per();
+        sw.params.spaceBetween = gap();
+        sw.update();
+      });
+    });
+  };
+
   const initMoreList = () => {
     document.querySelectorAll("[data-more-list]").forEach((list) => {
       const btn = list.parentElement.querySelector("[data-more-btn]");
@@ -1913,6 +1933,7 @@
   initShades();
   initHeaderMenus();
   initStick();
+  initLoopSliders();
   initMoreList();
   initCatalog();
   initNews();

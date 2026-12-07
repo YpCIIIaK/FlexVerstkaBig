@@ -1120,7 +1120,11 @@
       track.classList.add("swiper");
       const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
       const per = () => (window.matchMedia("(max-width: 767px)").matches ? 2 : 4);
-      const sw = new Swiper(track, { loop: true, speed: 500, grabCursor: true, slidesPerView: per(), spaceBetween: gap() });
+      const box = track.closest("section") || track.parentElement;
+      const sw = new Swiper(track, {
+        loop: true, speed: 500, grabCursor: true, slidesPerView: per(), spaceBetween: gap(),
+        navigation: { prevEl: box.querySelector("[data-loop-prev]"), nextEl: box.querySelector("[data-loop-next]") },
+      });
       window.addEventListener("resize", () => {
         sw.params.slidesPerView = per();
         sw.params.spaceBetween = gap();

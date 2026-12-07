@@ -337,7 +337,7 @@
   height: calc(320 * var(--wm));
 }
 
-.home-flavours .flavour__body { padding-top: calc(8 * var(--wm)); }
+.home-flavours .flavour__body { padding-top: calc(20 * var(--wm)); }
 
 .programs {
   display: flex;
@@ -730,7 +730,7 @@
 
   .home-flavours .flavour__body {
     gap: calc(12 * var(--wm));
-    padding: calc(6 * var(--wm)) calc(12 * var(--wm)) 0;
+    padding: calc(12 * var(--wm)) calc(12 * var(--wm)) 0;
   }
 
   .home-flavours .flavour__head {

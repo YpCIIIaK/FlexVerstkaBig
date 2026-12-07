@@ -19,7 +19,7 @@
 }
 
 .blob--purple::before {
-  background-image: url("../../assets/images/blob-purple.webp");
+  background-image: url("../../assets/images/blob-purple.webp?v=2");
 }
 
 .blob--blue {
@@ -33,7 +33,7 @@
 }
 
 .blob--blue::before {
-  background-image: url("../../assets/images/blob-blue.webp");
+  background-image: url("../../assets/images/blob-blue.webp?v=2");
 }
 
 .blob {

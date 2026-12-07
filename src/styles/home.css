@@ -1229,9 +1229,9 @@
 
 .flavours__arrow:hover { background-color: var(--w-20); }
 
-.flavours__arrow--prev { left: calc(56 * var(--wm)); }
+.flavours__arrow--prev { left: calc(36 * var(--wm)); }
 
-.flavours__arrow--next { right: calc(56 * var(--wm)); }
+.flavours__arrow--next { right: calc(36 * var(--wm)); }
 
 .flavours__arrow svg {
   width: calc(30 * var(--wm));

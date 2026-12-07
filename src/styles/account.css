@@ -1550,6 +1550,8 @@
 
   .account > .account__head { grid-column: 1; grid-row: 2; }
 
+  .account__title { white-space: nowrap; }
+
   .account > .account-tabs { display: none; }
 
   .account > .account__body { display: contents; }

@@ -11,7 +11,7 @@
   <meta name="description" content="Каталог FLEX: устройства, стики FAIIM и стартовые наборы." />
 
   <style>html{visibility:hidden;animation:page-reveal 0s 3s forwards}@keyframes page-reveal{to{visibility:visible}}</style>
-  <link rel="stylesheet" href="/src/styles/main.css?v=286" />
+  <link rel="stylesheet" href="/src/styles/main.css?v=287" />
   <link rel="stylesheet" href="/assets/vendor/swiper/swiper-bundle.min.css" />
 </head>
 <body>
@@ -192,6 +192,88 @@
         <button class="tabs__btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">Барлығы</button>
         <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-filter="sticks">Стиктер</button>
         <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-filter="devices">Құрылғылар</button>
+      </div>
+      <div class="catalog-bar__controls">
+        <div class="catalog-filter" data-filter-root>
+          <button class="catalog-control" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="catalog-filter" data-filter-trigger>
+            Сүзгі
+            <span class="catalog-control__badge" data-filter-badge hidden></span>
+          </button>
+
+          <div class="filter-backdrop" data-filter-backdrop hidden></div>
+          <form class="filter-panel" id="catalog-filter" aria-label="Сүзгілер" data-filter-panel hidden>
+            <div class="filter-panel__head">
+              <h2 class="filter-panel__title">Сүзгілер <span class="catalog-control__badge filter-panel__count" data-filter-count hidden></span></h2>
+              <button class="filter-panel__reset" type="reset">Тазалау</button>
+            </div>
+
+            <fieldset class="filter-group">
+              <legend class="filter-group__title">Ноталар</legend>
+            <label class="filter-opt">
+              <input class="filter-opt__input" type="checkbox" name="notes" value="fruit" />
+              <span class="filter-opt__label">Жемісті</span>
+              <span class="filter-opt__mark" aria-hidden="true"></span>
+            </label>
+            <label class="filter-opt">
+              <input class="filter-opt__input" type="checkbox" name="notes" value="citrus" />
+              <span class="filter-opt__label">Цитрусты</span>
+              <span class="filter-opt__mark" aria-hidden="true"></span>
+            </label>
+            <label class="filter-opt">
+              <input class="filter-opt__input" type="checkbox" name="notes" value="berry" />
+              <span class="filter-opt__label">Жидекті</span>
+              <span class="filter-opt__mark" aria-hidden="true"></span>
+            </label>
+            <label class="filter-opt">
+              <input class="filter-opt__input" type="checkbox" name="notes" value="spicy" />
+              <span class="filter-opt__label">Хош иісті</span>
+              <span class="filter-opt__mark" aria-hidden="true"></span>
+            </label>
+            <label class="filter-opt">
+              <input class="filter-opt__input" type="checkbox" name="notes" value="menthol" />
+              <span class="filter-opt__label">Ментолды</span>
+              <span class="filter-opt__mark" aria-hidden="true"></span>
+            </label>
+            <label class="filter-opt">
+              <input class="filter-opt__input" type="checkbox" name="notes" value="woody" />
+              <span class="filter-opt__label">Ағаш-жаңғақты</span>
+              <span class="filter-opt__mark" aria-hidden="true"></span>
+            </label>
+            </fieldset>
+
+            <fieldset class="filter-group">
+              <legend class="filter-group__title">Ментол</legend>
+            <label class="filter-opt">
+              <input class="filter-opt__input" type="radio" name="menthol" value="no" />
+              <span class="filter-opt__label">Ментолсыз</span>
+              <span class="filter-opt__mark" aria-hidden="true"></span>
+            </label>
+            <label class="filter-opt">
+              <input class="filter-opt__input" type="radio" name="menthol" value="yes" />
+              <span class="filter-opt__label">Ментолмен</span>
+              <span class="filter-opt__mark" aria-hidden="true"></span>
+            </label>
+            </fieldset>
+
+            <fieldset class="filter-group">
+              <legend class="filter-group__title">Капсула</legend>
+            <label class="filter-opt">
+              <input class="filter-opt__input" type="radio" name="capsule" value="yes" />
+              <span class="filter-opt__label">Бар</span>
+              <span class="filter-opt__mark" aria-hidden="true"></span>
+            </label>
+            <label class="filter-opt">
+              <input class="filter-opt__input" type="radio" name="capsule" value="no" />
+              <span class="filter-opt__label">Жоқ</span>
+              <span class="filter-opt__mark" aria-hidden="true"></span>
+            </label>
+            </fieldset>
+
+            <div class="filter-panel__foot">
+              <button class="button" type="submit" data-filter-apply>Тауарларды көрсету</button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
 
@@ -590,6 +672,6 @@
 
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script src="/assets/vendor/swiper/swiper-bundle.min.js" defer></script>
-  <script src="/src/lib/main.js?v=110" defer></script>
+  <script src="/src/lib/main.js?v=111" defer></script>
 </body>
 </html>

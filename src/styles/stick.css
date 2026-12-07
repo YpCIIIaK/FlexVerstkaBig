@@ -678,3 +678,18 @@
     color: var(--w-80);
   }
 }
+
+.about-flavours__track[data-more-list] {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(24 * var(--wm));
+}
+
+.about-flavours__track[data-more-list] .product-card { width: auto; }
+
+@media (max-width: 767px) {
+  .about-flavours__track[data-more-list] {
+    grid-template-columns: 1fr 1fr;
+    gap: calc(16 * var(--wm)) calc(12 * var(--wm));
+  }
+}

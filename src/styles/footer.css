@@ -113,9 +113,10 @@
 
 .footer__bottom {
   display: flex;
-  justify-content: center;
-  gap: calc(80 * var(--wm));
-  width: calc(100% + 160 * var(--wm));
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: calc(8 * var(--wm)) calc(32 * var(--wm));
+  width: 100%;
   padding: calc(20 * var(--wm)) 0;
 }
 

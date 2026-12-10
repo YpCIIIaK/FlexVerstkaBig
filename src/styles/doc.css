@@ -116,3 +116,17 @@
   border: 1px solid var(--w-20);
   vertical-align: top;
 }
+
+.doc-text__images {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: calc(16 * var(--wm));
+}
+
+.doc-text__images img {
+  width: calc(400 * var(--wm));
+  max-width: 100%;
+  height: auto;
+  border-radius: calc(12 * var(--wm));
+}

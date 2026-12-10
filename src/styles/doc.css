@@ -99,3 +99,20 @@
 
   .doc-text table { display: block; overflow-x: auto; }
 }
+
+.doc-text p { overflow-wrap: anywhere; }
+
+.doc-text__right { text-align: right; }
+
+.doc-text__table { overflow-x: auto; }
+
+.doc-text__table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.doc-text__table td {
+  padding: calc(12 * var(--wm));
+  border: 1px solid var(--w-20);
+  vertical-align: top;
+}

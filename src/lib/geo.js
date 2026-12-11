@@ -8,10 +8,10 @@
 
   const STORES = [
     { id: "0", name: "Магазин FLEX, ТРЦ Forum", city: "Алматы", coords: [76.9353, 43.2337] },
-    { id: "1", name: "Точка продажи, БЦ TRIUMPH", city: "Алматы", coords: [76.9601, 43.23162] },
+    { id: "1", name: "Магазин FLEX, БЦ TRIUMPH", city: "Алматы", coords: [76.9601, 43.23162] },
     { id: "2", name: "Магазин FLEX, ТРЦ Atakent mall", city: "Алматы", coords: [76.90918, 43.22533] },
     { id: "3", name: "Магазин FLEX, ТРЦ MEGA Alma-Ata", city: "Алматы", coords: [76.89197, 43.20245] },
-    { id: "4", name: "Точка продажи, БЦ Глобус", city: "Алматы", coords: [76.90573, 43.24038] },
+    { id: "4", name: "Магазин FLEX, ТРЦ Глобус", city: "Алматы", coords: [76.90573, 43.24038] },
     { id: "5", name: "Магазин FLEX, ТРЦ Aport Mall West", city: "Алматы", coords: [76.77769, 43.23379] },
   ];
 

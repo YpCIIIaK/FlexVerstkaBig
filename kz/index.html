@@ -11,7 +11,7 @@
   <meta name="description" content="FLEX — устройство для нагревания табака и стики FAIIM. Линейка устройств, вкусы, программы и магазины рядом." />
 
   <style>html{visibility:hidden;animation:page-reveal 0s 3s forwards}@keyframes page-reveal{to{visibility:visible}}</style>
-  <link rel="stylesheet" href="/src/styles/main.css?v=390" />
+  <link rel="stylesheet" href="/src/styles/main.css?v=392" />
   <link rel="stylesheet" href="/assets/vendor/swiper/swiper-bundle.min.css" />
 </head>
 <body>
@@ -165,9 +165,16 @@
   <main class="home">
     <section class="home-hero" aria-label="FLEX">
       <video class="home-hero__video" poster="/assets/video/main-hero-kz2.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true" data-mobile-poster="/assets/video/main-hero-kz-mobile.webp">
-        <source src="/assets/video/main-hero-kz-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-        <source src="/assets/video/main-hero-kz2.mp4" type="video/mp4" />
+        <source src="/assets/video/main-hero-kz-mobile.mp4?v=2" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/assets/video/main-hero-kz2.mp4?v=2" type="video/mp4" />
       </video>
+      <button class="home-hero__sound" type="button" hidden data-unmute="Дыбысты қосу" data-mute="Дыбысты өшіру">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z" />
+          <path data-sound-off d="m16 9.5 5 5m0-5-5 5" />
+          <path data-sound-on d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13" />
+        </svg>
+      </button>
       <div class="home-hero__copy">
         <h1 class="home-hero__title">FLEX<span class="visually-hidden"> — темекіні қыздыруға арналған құрылғы</span></h1>
         <a class="button button--ghost button--auto" href="/kz/catalog">Каталогты көру</a>
@@ -854,7 +861,7 @@
   <script src="/src/lib/address.js?v=3" defer></script>
   <script src="/src/lib/search.js?v=7" defer></script>
   <script src="/src/lib/cart.js?v=6" defer></script>
-  <script src="/src/lib/main.js?v=128" defer></script>
+  <script src="/src/lib/main.js?v=129" defer></script>
   <script src="/src/lib/map.js?v=21" defer></script>
 </body>
 </html>

@@ -255,6 +255,8 @@ T = {
     'Подтвердите email': 'Email растаңыз',
     'Отправить повторно через 01:00': '01:00 кейін қайта жіберу',
     'Назад': 'Артқа',
+    'Включить звук': 'Дыбысты қосу',
+    'Выключить звук': 'Дыбысты өшіру',
     'Вперёд': 'Алға',
     'Подтвердить': 'Растау',
     'Email изменён': 'Email өзгертілді',
@@ -636,7 +638,7 @@ def process(name, out_name=None, article=None):
             elif p.startswith("</title"):
                 in_title = False
             parts[i] = re.sub(
-                r'\b(alt|aria-label|title|placeholder|content)="([^"]*)"',
+                r'\b(alt|aria-label|title|placeholder|content|data-unmute|data-mute)="([^"]*)"',
                 lambda m: f'{m.group(1)}="{html.escape(html.unescape(translate(m.group(2))), quote=True)}"' if translate(m.group(2)) else m.group(0),
                 p)
             continue

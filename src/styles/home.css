@@ -1250,7 +1250,7 @@
 .home-hero__sound {
   position: absolute;
   right: calc(40 * var(--wm));
-  bottom: calc(104 * var(--wm));
+  bottom: calc(37 * var(--wm));
   z-index: 2;
   display: grid;
   place-items: center;

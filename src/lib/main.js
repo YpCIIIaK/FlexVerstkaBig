@@ -1035,6 +1035,29 @@
     });
   };
 
+  const initHeroSound = () => {
+    const video = document.querySelector(".home-hero__video");
+    const button = document.querySelector(".home-hero__sound");
+    if (!video || !button) return;
+    const sync = () => {
+      const muted = video.muted || video.volume === 0;
+      const label = muted ? button.dataset.unmute : button.dataset.mute;
+      button.classList.toggle("is-muted", muted);
+      button.setAttribute("aria-label", label);
+      button.title = label;
+      button.hidden = video.readyState < 1 || Boolean(video.error);
+    };
+    button.addEventListener("click", () => {
+      const enable = video.muted || video.volume === 0;
+      if (enable && video.volume === 0) video.volume = 1;
+      video.muted = !enable;
+      if (enable && video.paused) video.play().catch(() => { if (video.paused) video.muted = true; });
+      sync();
+    });
+    ["loadedmetadata", "volumechange", "emptied", "error"].forEach((e) => video.addEventListener(e, sync));
+    sync();
+  };
+
   const initMoreList = () => {
     document.querySelectorAll("[data-more-list]").forEach((list) => {
       const btn = list.parentElement.querySelector("[data-more-btn]");
@@ -1814,6 +1837,7 @@
   initShades();
   initHeaderMenus();
   initStick();
+  initHeroSound();
   initMoreList();
   initCatalog();
   initNews();

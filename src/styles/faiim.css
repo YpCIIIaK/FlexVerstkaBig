@@ -888,7 +888,7 @@
     padding: calc(12 * var(--wm)) calc(12 * var(--wm)) calc(40 * var(--wm));
   }
 
-  .fline__pack { width: calc(120 * var(--wm)); }
+  .fline__pack { width: calc(120 * var(--wm)); margin-top: calc(28 * var(--wm)); }
 
   .fline__name { font-size: calc(16 * var(--wm)); line-height: calc(20 * var(--wm)); }
 

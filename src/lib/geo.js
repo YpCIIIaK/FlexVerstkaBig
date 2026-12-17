@@ -14,6 +14,7 @@
     { id: "4", name: "Магазин FLEX, ТРЦ Глобус", city: "Алматы", coords: [76.90573, 43.24038] },
     { id: "5", name: "Магазин FLEX, ТРЦ Aport Mall West", city: "Алматы", coords: [76.77769, 43.23379] },
     { id: "6", name: "Магазин FLEX, ТРЦ Aport Mall East", city: "Алматы", coords: [77.024113, 43.315001] },
+    { id: "7", name: "Магазин FLEX, ТРЦ MOSKVA Metropolitan", city: "Алматы", coords: [76.863332, 43.226844] },
   ];
 
   const distance = ([lon1, lat1], [lon2, lat2]) => {

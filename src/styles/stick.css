@@ -860,6 +860,8 @@
 
 @media (min-width: 768px) {
   .stick:not(.device) .stick-info__text { min-height: calc(56 * var(--wm)); }
+  .stick:not(.device) .stick-info { gap: calc(28 * var(--wm)); }
+  .stick:not(.device) .stick-price { margin-top: 0; }
 }
 
 @media (min-width: 768px) and (min-aspect-ratio: 17/9) {

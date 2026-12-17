@@ -882,7 +882,7 @@
   .fline__text { margin-top: calc(12 * var(--wm)); font-size: calc(14 * var(--wm)); line-height: calc(20 * var(--wm)); }
 
   .fline__item {
-    align-items: flex-start;
+    align-items: center;
     gap: calc(12 * var(--wm));
     min-height: 0;
     padding: calc(12 * var(--wm)) calc(12 * var(--wm)) calc(40 * var(--wm));

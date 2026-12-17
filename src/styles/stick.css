@@ -693,3 +693,7 @@
     gap: calc(16 * var(--wm)) calc(12 * var(--wm));
   }
 }
+
+@media (min-width: 768px) {
+  .stick:not(.device) .stick-info__text { min-height: calc(56 * var(--wm)); }
+}

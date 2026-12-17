@@ -858,6 +858,10 @@
 
 .stick:not(.device) .stick-info__head { min-height: calc(260 * var(--wm)); }
 
+@media (min-width: 768px) {
+  .stick:not(.device) .stick-info__text { min-height: calc(56 * var(--wm)); }
+}
+
 @media (min-width: 768px) and (min-aspect-ratio: 17/9) {
   .stick .stick-info { gap: calc(20 * var(--wm)); }
 

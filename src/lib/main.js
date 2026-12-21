@@ -1156,6 +1156,94 @@
     sync();
   };
 
+  const initCookieConsent = () => {
+    const KEY = "flex_consent";
+    const read = () => {
+      const m = document.cookie.match(/(?:^|; )flex_consent=([^;]*)/);
+      try { return m ? JSON.parse(decodeURIComponent(m[1])) : null; } catch (e) { return null; }
+    };
+    const save = (prefs, analytics) => {
+      const v = { necessary: true, prefs, analytics, ts: Date.now() };
+      document.cookie = `${KEY}=${encodeURIComponent(JSON.stringify(v))}; path=/; max-age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+      window.flexConsent = v;
+      document.dispatchEvent(new CustomEvent("flex:consent", { detail: v }));
+    };
+    window.flexConsent = read();
+    const T = KZ ? {
+      title: "Біз cookie файлдарын пайдаланамыз",
+      text: "Олар сайттың жұмысына, оны ыңғайлы етуге және пайдалануды талдауға көмектеседі. Cookie файлдарын баптауға немесе барлығын қабылдауға болады.",
+      setup: "Баптау", save: "Сақтау", all: "Барлығын қабылдау", always: "Әрдайым қосулы",
+      items: [
+        ["necessary", "Міндетті", "Сайттың негізгі жұмысы: аккаунтқа кіру, тауарларды себетте сақтау, формаларды спамнан қорғау және cookie баптауларыңыздың өзі."],
+        ["prefs", "Баптаулар", "Ыңғайлылық пен сыртқы түр: таңдалған тіл мен қаланы есте сақтайды."],
+        ["analytics", "Аналитика", "Сайтта болу уақыты, басулар, вебвизор."],
+      ],
+    } : {
+      title: "Мы используем файлы cookie",
+      text: "Они помогают сайту работать, делать его удобнее и анализировать использование. Вы можете настроить cookies или принять все.",
+      setup: "Настроить", save: "Сохранить", all: "Принять все", always: "Всегда включены",
+      items: [
+        ["necessary", "Строго необходимые", "Базовая работа сайта: вход в аккаунт, сохранение товаров в корзине, защита форм от спама и сам выбор ваших настроек куки."],
+        ["prefs", "Настройки", "Удобство и внешний вид: запоминают выбранный язык и город."],
+        ["analytics", "Аналитика", "Время нахождения на сайте, клики, вебвизор."],
+      ],
+    };
+    const check = '<span class="cookie__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.5 3.2 3.2L17 9" /></svg></span>';
+    const box = document.createElement("section");
+    box.className = "cookie is-out";
+    box.hidden = true;
+    box.setAttribute("aria-label", T.title);
+    box.innerHTML = `<div class="cookie__card cookie__bar"><div class="cookie__intro"><h2 class="cookie__title">${T.title}</h2><p class="cookie__text">${T.text}</p></div><div class="cookie__actions"><button class="cookie__btn cookie__btn--ghost" type="button" data-cookie-setup aria-expanded="false">${T.setup}</button><button class="cookie__btn cookie__btn--solid" type="button" data-cookie-all>${T.all}</button></div></div><div class="cookie__panel"><div class="cookie__list">${T.items.map(([k, h, d]) => k === "necessary"
+      ? `<div class="cookie__card cookie__item cookie__item--fixed is-on">${check}<div class="cookie__body"><h3 class="cookie__title">${h}</h3><p class="cookie__text">${d}</p></div><span class="cookie__badge">${T.always}</span></div>`
+      : `<div class="cookie__card cookie__item" data-cookie-item="${k}">${check}<div class="cookie__body"><h3 class="cookie__title" id="cookie-${k}">${h}</h3><p class="cookie__text">${d}</p></div><button class="cookie__switch" type="button" role="switch" aria-checked="false" aria-labelledby="cookie-${k}"></button></div>`).join("")}</div></div>`;
+    document.body.append(box);
+    const setupBtn = box.querySelector("[data-cookie-setup]");
+    const panel = box.querySelector(".cookie__panel");
+    panel.inert = true;
+    const items = [...box.querySelectorAll("[data-cookie-item]")];
+    const setItem = (it, on) => {
+      it.classList.toggle("is-on", on);
+      it.querySelector(".cookie__switch").setAttribute("aria-checked", String(on));
+    };
+    const cur = window.flexConsent;
+    items.forEach((it) => {
+      setItem(it, cur ? Boolean(cur[it.dataset.cookieItem]) : true);
+      it.addEventListener("click", () => setItem(it, !it.classList.contains("is-on")));
+    });
+    const close = () => {
+      box.classList.add("is-out");
+      setTimeout(() => { box.hidden = true; box.classList.remove("is-open"); panel.inert = true; setupBtn.textContent = T.setup; setupBtn.setAttribute("aria-expanded", "false"); }, 400);
+    };
+    const open = () => {
+      box.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove("is-out")));
+    };
+    const on = (k) => items.find((it) => it.dataset.cookieItem === k).classList.contains("is-on");
+    setupBtn.addEventListener("click", () => {
+      if (!box.classList.contains("is-open")) {
+        box.classList.add("is-open");
+        panel.inert = false;
+        setupBtn.textContent = T.save;
+        setupBtn.setAttribute("aria-expanded", "true");
+        return;
+      }
+      save(on("prefs"), on("analytics"));
+      close();
+    });
+    box.querySelector("[data-cookie-all]").addEventListener("click", () => {
+      items.forEach((it) => setItem(it, true));
+      save(true, true);
+      close();
+    });
+    document.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-cookie-open]");
+      if (!t) return;
+      e.preventDefault();
+      open();
+    });
+    if (!cur) setTimeout(open, 800);
+  };
+
   const initMoreList = () => {
     document.querySelectorAll("[data-more-list]").forEach((list) => {
       const btn = list.parentElement.querySelector("[data-more-btn]");
@@ -1950,6 +2038,7 @@
     if (active) tabs.scrollLeft = active.offsetLeft - tabs.offsetLeft - parseFloat(getComputedStyle(tabs).paddingLeft || 0);
   });
 
+  initCookieConsent();
   initAuth();
   initFaq();
   initProfile();

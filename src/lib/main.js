@@ -1058,94 +1058,6 @@
     sync();
   };
 
-  const initCookieConsent = () => {
-    const KEY = "flex_consent";
-    const read = () => {
-      const m = document.cookie.match(/(?:^|; )flex_consent=([^;]*)/);
-      try { return m ? JSON.parse(decodeURIComponent(m[1])) : null; } catch (e) { return null; }
-    };
-    const save = (prefs, analytics) => {
-      const v = { necessary: true, prefs, analytics, ts: Date.now() };
-      document.cookie = `${KEY}=${encodeURIComponent(JSON.stringify(v))}; path=/; max-age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
-      window.flexConsent = v;
-      try {
-        const from = prefs ? sessionStorage : localStorage;
-        const to = prefs ? localStorage : sessionStorage;
-        const a = from.getItem("flex_address");
-        if (a !== null) { to.setItem("flex_address", a); from.removeItem("flex_address"); }
-      } catch (e) {}
-      document.dispatchEvent(new CustomEvent("flex:consent", { detail: v }));
-    };
-    window.flexConsent = read();
-    const T = KZ ? {
-      title: "Біз cookie файлдарын пайдаланамыз",
-      text: "Олар сайттың жұмысына, оны ыңғайлы етуге және пайдалануды талдауға көмектеседі. Cookie файлдарын баптауға немесе барлығын қабылдауға болады.",
-      setup: "Баптау", all: "Барлығын қолдану", always: "Әрдайым қосулы",
-      items: [
-        ["necessary", "Міндетті", "Сайттың негізгі жұмысы: аккаунтқа кіру, тауарларды себетте сақтау, формаларды спамнан қорғау және cookie баптауларыңыздың өзі."],
-        ["prefs", "Баптаулар", "Ыңғайлылық пен сыртқы түр: таңдалған тілді, қаланы және сессияны есте сақтайды."],
-        ["analytics", "Аналитика", "Сайтта болу уақыты, басулар, вебвизор."],
-      ],
-    } : {
-      title: "Мы используем файлы cookie",
-      text: "Они помогают сайту работать, делать его удобнее и анализировать использование. Вы можете настроить cookies или принять все.",
-      setup: "Настроить", all: "Применить все", always: "Всегда включены",
-      items: [
-        ["necessary", "Строго необходимые", "Базовая работа сайта: вход в аккаунт, сохранение товаров в корзине, защита форм от спама и сам выбор ваших настроек куки."],
-        ["prefs", "Настройки", "Удобство и внешний вид: запоминают выбранный язык, город и сессию."],
-        ["analytics", "Аналитика", "Время нахождения на сайте, клики, вебвизор."],
-      ],
-    };
-    const check = '<span class="fxp__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.5 3.2 3.2L17 9" /></svg></span>';
-    const box = document.createElement("section");
-    box.className = "fxp is-out";
-    box.hidden = true;
-    box.setAttribute("aria-label", T.title);
-    box.innerHTML = `<div class="fxp__card fxp__bar"><div class="fxp__intro"><h2 class="fxp__title">${T.title}</h2><p class="fxp__text">${T.text}</p></div><div class="fxp__actions"><button class="fxp__btn fxp__btn--ghost" type="button" data-fxp-setup aria-expanded="false">${T.setup}</button><button class="fxp__btn fxp__btn--solid" type="button" data-fxp-all>${T.all}</button></div></div><div class="fxp__panel"><div class="fxp__list">${T.items.map(([k, h, d]) => k === "necessary"
-      ? `<div class="fxp__card fxp__item fxp__item--fixed is-on">${check}<div class="fxp__body"><h3 class="fxp__title">${h}</h3><p class="fxp__text">${d}</p></div><span class="fxp__badge">${T.always}</span></div>`
-      : `<div class="fxp__card fxp__item" data-fxp-item="${k}">${check}<div class="fxp__body"><h3 class="fxp__title" id="fxp-${k}">${h}</h3><p class="fxp__text">${d}</p></div><button class="fxp__switch" type="button" role="switch" aria-checked="false" aria-labelledby="fxp-${k}"></button></div>`).join("")}</div></div>`;
-    document.body.append(box);
-    const setupBtn = box.querySelector("[data-fxp-setup]");
-    const panel = box.querySelector(".fxp__panel");
-    panel.inert = true;
-    const items = [...box.querySelectorAll("[data-fxp-item]")];
-    const setItem = (it, on) => {
-      it.classList.toggle("is-on", on);
-      it.querySelector(".fxp__switch").setAttribute("aria-checked", String(on));
-    };
-    const cur = window.flexConsent;
-    items.forEach((it) => {
-      setItem(it, cur ? Boolean(cur[it.dataset.fxpItem]) : true);
-      it.addEventListener("click", () => setItem(it, !it.classList.contains("is-on")));
-    });
-    const close = () => {
-      box.classList.add("is-out");
-      setTimeout(() => { box.hidden = true; box.classList.remove("is-open"); panel.inert = true; setupBtn.setAttribute("aria-expanded", "false"); }, 400);
-    };
-    const open = () => {
-      box.hidden = false;
-      requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove("is-out")));
-    };
-    const on = (k) => items.find((it) => it.dataset.fxpItem === k).classList.contains("is-on");
-    setupBtn.addEventListener("click", () => {
-      const opened = box.classList.toggle("is-open");
-      panel.inert = !opened;
-      setupBtn.setAttribute("aria-expanded", String(opened));
-    });
-    box.querySelector("[data-fxp-all]").addEventListener("click", () => {
-      if (!box.classList.contains("is-open")) items.forEach((it) => setItem(it, true));
-      save(on("prefs"), on("analytics"));
-      close();
-    });
-    document.addEventListener("click", (e) => {
-      const t = e.target.closest("[data-fxp-open]");
-      if (!t) return;
-      e.preventDefault();
-      open();
-    });
-    if (!cur) setTimeout(open, 800);
-  };
-
   const initMoreList = () => {
     document.querySelectorAll("[data-more-list]").forEach((list) => {
       const btn = list.parentElement.querySelector("[data-more-btn]");
@@ -1915,7 +1827,6 @@
     });
   };
 
-  initCookieConsent();
   initAuth();
   initFaq();
   initProfile();

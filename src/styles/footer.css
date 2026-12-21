@@ -246,3 +246,4 @@
 @media (max-width: 767px) {
   .footer__mcontacts .footer__social { margin-top: calc(4 * var(--wm)); }
 }
+.footer a[href^="mailto:"] { margin-top: calc(8 * var(--wm)); }

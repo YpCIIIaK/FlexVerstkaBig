@@ -1,8 +1,31 @@
 <!DOCTYPE html>
 <html lang="kk">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MCL59FP7"></script>
-  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());</script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());
+  (function () {
+    var on = false, m = document.cookie.match(/(?:^|; )flex_consent=([^;]*)/);
+    try { on = !!(m && JSON.parse(decodeURIComponent(m[1])).analytics); } catch (e) {}
+    var load = function () {
+      if (window.flexGtm) return;
+      window.flexGtm = true;
+      dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-MCL59FP7";
+      document.head.appendChild(s);
+    };
+    if (on) load();
+    document.addEventListener("flex:consent", function (e) {
+      if (e.detail && e.detail.analytics) return load();
+      document.cookie.split("; ").forEach(function (c) {
+        var n = c.split("=")[0];
+        if (/^(_ga|_gid|_gat|_ym|_gcl)/.test(n)) ["", location.hostname, "." + location.hostname.replace(/^www\./, "")].forEach(function (d) {
+          document.cookie = n + "=; path=/; max-age=0" + (d ? "; domain=" + d : "");
+        });
+      });
+      if (window.flexGtm) location.reload();
+    });
+  })();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />

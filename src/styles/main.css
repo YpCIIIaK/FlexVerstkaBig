@@ -23,7 +23,7 @@
 @import url("address.css?v=3");
 @import url("search.css?v=4");
 @import url("cart.css?v=12");
-@import url("cookie.css?v=3");
+@import url("cookie.css?v=4");
 
 img:is(
   [src*="/product-1.webp"],

@@ -1194,26 +1194,26 @@
         ["analytics", "Аналитика", "Время нахождения на сайте, клики, вебвизор."],
       ],
     };
-    const check = '<span class="cookie__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.5 3.2 3.2L17 9" /></svg></span>';
+    const check = '<span class="fxp__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.5 3.2 3.2L17 9" /></svg></span>';
     const box = document.createElement("section");
-    box.className = "cookie is-out";
+    box.className = "fxp is-out";
     box.hidden = true;
     box.setAttribute("aria-label", T.title);
-    box.innerHTML = `<div class="cookie__card cookie__bar"><div class="cookie__intro"><h2 class="cookie__title">${T.title}</h2><p class="cookie__text">${T.text}</p></div><div class="cookie__actions"><button class="cookie__btn cookie__btn--ghost" type="button" data-cookie-setup aria-expanded="false">${T.setup}</button><button class="cookie__btn cookie__btn--solid" type="button" data-cookie-all>${T.all}</button></div></div><div class="cookie__panel"><div class="cookie__list">${T.items.map(([k, h, d]) => k === "necessary"
-      ? `<div class="cookie__card cookie__item cookie__item--fixed is-on">${check}<div class="cookie__body"><h3 class="cookie__title">${h}</h3><p class="cookie__text">${d}</p></div><span class="cookie__badge">${T.always}</span></div>`
-      : `<div class="cookie__card cookie__item" data-cookie-item="${k}">${check}<div class="cookie__body"><h3 class="cookie__title" id="cookie-${k}">${h}</h3><p class="cookie__text">${d}</p></div><button class="cookie__switch" type="button" role="switch" aria-checked="false" aria-labelledby="cookie-${k}"></button></div>`).join("")}</div></div>`;
+    box.innerHTML = `<div class="fxp__card fxp__bar"><div class="fxp__intro"><h2 class="fxp__title">${T.title}</h2><p class="fxp__text">${T.text}</p></div><div class="fxp__actions"><button class="fxp__btn fxp__btn--ghost" type="button" data-fxp-setup aria-expanded="false">${T.setup}</button><button class="fxp__btn fxp__btn--solid" type="button" data-fxp-all>${T.all}</button></div></div><div class="fxp__panel"><div class="fxp__list">${T.items.map(([k, h, d]) => k === "necessary"
+      ? `<div class="fxp__card fxp__item fxp__item--fixed is-on">${check}<div class="fxp__body"><h3 class="fxp__title">${h}</h3><p class="fxp__text">${d}</p></div><span class="fxp__badge">${T.always}</span></div>`
+      : `<div class="fxp__card fxp__item" data-fxp-item="${k}">${check}<div class="fxp__body"><h3 class="fxp__title" id="fxp-${k}">${h}</h3><p class="fxp__text">${d}</p></div><button class="fxp__switch" type="button" role="switch" aria-checked="false" aria-labelledby="fxp-${k}"></button></div>`).join("")}</div></div>`;
     document.body.append(box);
-    const setupBtn = box.querySelector("[data-cookie-setup]");
-    const panel = box.querySelector(".cookie__panel");
+    const setupBtn = box.querySelector("[data-fxp-setup]");
+    const panel = box.querySelector(".fxp__panel");
     panel.inert = true;
-    const items = [...box.querySelectorAll("[data-cookie-item]")];
+    const items = [...box.querySelectorAll("[data-fxp-item]")];
     const setItem = (it, on) => {
       it.classList.toggle("is-on", on);
-      it.querySelector(".cookie__switch").setAttribute("aria-checked", String(on));
+      it.querySelector(".fxp__switch").setAttribute("aria-checked", String(on));
     };
     const cur = window.flexConsent;
     items.forEach((it) => {
-      setItem(it, cur ? Boolean(cur[it.dataset.cookieItem]) : true);
+      setItem(it, cur ? Boolean(cur[it.dataset.fxpItem]) : true);
       it.addEventListener("click", () => setItem(it, !it.classList.contains("is-on")));
     });
     const close = () => {
@@ -1224,19 +1224,19 @@
       box.hidden = false;
       requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove("is-out")));
     };
-    const on = (k) => items.find((it) => it.dataset.cookieItem === k).classList.contains("is-on");
+    const on = (k) => items.find((it) => it.dataset.fxpItem === k).classList.contains("is-on");
     setupBtn.addEventListener("click", () => {
       const opened = box.classList.toggle("is-open");
       panel.inert = !opened;
       setupBtn.setAttribute("aria-expanded", String(opened));
     });
-    box.querySelector("[data-cookie-all]").addEventListener("click", () => {
+    box.querySelector("[data-fxp-all]").addEventListener("click", () => {
       if (!box.classList.contains("is-open")) items.forEach((it) => setItem(it, true));
       save(on("prefs"), on("analytics"));
       close();
     });
     document.addEventListener("click", (e) => {
-      const t = e.target.closest("[data-cookie-open]");
+      const t = e.target.closest("[data-fxp-open]");
       if (!t) return;
       e.preventDefault();
       open();

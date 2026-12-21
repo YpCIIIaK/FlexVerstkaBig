@@ -57,7 +57,7 @@
   const point = () => {
     const pos = readJSON(POS, sessionStorage);
     if (pos) return pos;
-    const a = readJSON("flex_address", localStorage);
+    const a = readJSON("flex_address", localStorage) || readJSON("flex_address", sessionStorage);
     return a && a.coords ? a.coords : null;
   };
 

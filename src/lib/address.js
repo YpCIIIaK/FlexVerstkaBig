@@ -32,9 +32,15 @@
   const api = window.flexAddressApi || mock;
 
   const read = () => {
-    try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; }
+    try { return JSON.parse(localStorage.getItem(KEY) || sessionStorage.getItem(KEY)) || null; } catch (e) { return null; }
   };
-  const save = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };
+  const save = (v) => {
+    try {
+      const keep = !window.flexConsent || window.flexConsent.prefs !== false;
+      (keep ? localStorage : sessionStorage).setItem(KEY, JSON.stringify(v));
+      (keep ? sessionStorage : localStorage).removeItem(KEY);
+    } catch (e) {}
+  };
 
   const short = (address) => address.split(",").slice(1).join(",").trim().replace(/^проспект /, "пр. ") || address;
 
@@ -208,7 +214,7 @@
   modal.querySelectorAll("[data-address-close]").forEach((b) => b.addEventListener("click", close));
   modal.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 
-  window.flexAddress = { open, close, read, clear: () => { localStorage.removeItem(KEY); renderPill(); } };
+  window.flexAddress = { open, close, read, clear: () => { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); renderPill(); } };
 
   let asked = false;
   try { asked = sessionStorage.getItem(KEY + "_asked") === "1"; } catch (e) {}
